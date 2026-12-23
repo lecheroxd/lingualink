@@ -11,6 +11,14 @@ export const EXCHANGE_TIPS = [
   'Send short messages often instead of one long message a week. Regular practice beats long sessions.',
   'Ask your partner how they would say a sentence naturally, not only whether it is correct.',
   'Write your learning level honestly on your profile so partners can adapt their language.',
+  'Start your first message with a short introduction: where you are from, why you learn the language and what you like.',
+  'Choose one topic for each conversation, like food, travel or your studies, so you learn the words that go with it.',
+  'When you correct your partner, write the correct sentence again instead of only saying that it was wrong.',
+  'If you do not understand a message, ask your partner to say it in a simpler way before you use a translator.',
+  'Teach your partner one expression from your culture each week and explain when people use it.',
+  'Read your message again before you send it. Finding your own mistakes is a great way to learn.',
+  'Be patient with slow answers. Your partner may live in another time zone or be busy with exams.',
+  'Thank your partner for every correction. A friendly exchange lasts longer than a perfect one.',
 ];
 
 /** Same tip for the whole day, a different one tomorrow. */
