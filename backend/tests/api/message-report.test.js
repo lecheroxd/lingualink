@@ -93,3 +93,12 @@ test('TC-44 a user cannot report their own account', async () => {
   assert.equal(response.message, 'You cannot report yourself');
 });
 
+test('TC-45 a second open report about the same user is rejected', async () => {
+  const token = await api.login('hana@example.com');
+  const body = { reportedUserId: 4, reason: 'spam' };
+  assert.equal((await api.request('POST', '/reports', { token, body })).status, 201);
+  const duplicate = await api.request('POST', '/reports', { token, body });
+  assert.equal(duplicate.status, 409);
+  assert.equal(duplicate.message, 'You already have an open report about this user');
+});
+
