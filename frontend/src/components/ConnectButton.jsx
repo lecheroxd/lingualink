@@ -3,7 +3,7 @@
  * request with an optional introduction message.
  */
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { App as AntApp, Button, Input, Modal, Tag } from 'antd';
 import { MessageOutlined, UserAddOutlined } from '@ant-design/icons';
 import { connectionApi } from '../api/services';
@@ -24,10 +24,17 @@ export default function ConnectButton({ partner, connection, onChange, block = f
     );
   }
   if (connection?.status === 'pending') {
-    return <Tag color="gold">{connection.direction === 'sent' ? 'Request sent' : 'Wants to connect'}</Tag>;
+    if (connection.direction === 'sent') return <Tag color="gold">Request sent</Tag>;
+    // They sent me a request: link to the tab where I can accept or decline it
+    return (
+      <Link to="/connections?tab=received" title="Answer this request on the Connections page">
+        <Tag color="gold">Wants to connect</Tag>
+      </Link>
+    );
   }
   if (connection?.status === 'declined') {
-    return <Tag>Declined</Tag>;
+    // Say who declined, so the user knows if they can still change something
+    return <Tag>{connection.direction === 'sent' ? 'Request declined' : 'You declined'}</Tag>;
   }
 
   const sendRequest = async () => {
