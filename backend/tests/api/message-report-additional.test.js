@@ -30,3 +30,12 @@ test('TC-49 edited content is trimmed and the edited flag is set', async () => {
   assert.equal(response.data.message.isEdited, true);
 });
 
+test('TC-50 non-string message content is rejected', async () => {
+  const token = await api.login('hana@example.com');
+  for (const content of [123, true, [], {}]) {
+    const response = await api.request('POST', '/connections/5/messages', { token, body: { content } });
+    assert.equal(response.status, 400);
+    assert.equal(response.data.content, 'content must be a string');
+  }
+});
+
