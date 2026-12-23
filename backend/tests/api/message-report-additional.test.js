@@ -1,0 +1,20 @@
+/** Additional API regressions for message input and report review rules. */
+const { test, before, after } = require('node:test');
+const assert = require('node:assert/strict');
+const { startServer } = require('./helpers');
+
+let api;
+before(async () => { api = await startServer(); });
+after(() => api.server.close());
+
+test('TC-48 message content is trimmed before it is stored', async () => {
+  const token = await api.login('hana@example.com');
+  const response = await api.request('POST', '/connections/5/messages', {
+    token, body: { content: '  Hello Kenji!  ' },
+  });
+  assert.equal(response.status, 201);
+  assert.equal(response.data.message.content, 'Hello Kenji!');
+  const history = await api.request('GET', '/connections/5/messages', { token });
+  assert.equal(history.data.messages.find((item) => item.id === response.data.message.id).content, 'Hello Kenji!');
+});
+
