@@ -1,321 +1,376 @@
-﻿TAP version 13
+TAP version 13
 # Subtest: TC-01 register a new user with valid data
 ok 1 - TC-01 register a new user with valid data
   ---
-  duration_ms: 804.5244
+  duration_ms: 817.4612
   ...
 # Subtest: TC-02 register with an email that already exists is refused
 ok 2 - TC-02 register with an email that already exists is refused
   ---
-  duration_ms: 22.2209
+  duration_ms: 23.6355
   ...
 # Subtest: TC-03 register with invalid data returns field errors
 ok 3 - TC-03 register with invalid data returns field errors
   ---
-  duration_ms: 48.2312
+  duration_ms: 185.4461
   ...
 # Subtest: TC-04 login with correct credentials returns a JWT
 ok 4 - TC-04 login with correct credentials returns a JWT
   ---
-  duration_ms: 364.9296
+  duration_ms: 612.3368
   ...
 # Subtest: TC-05 login with a wrong password is rejected
 ok 5 - TC-05 login with a wrong password is rejected
   ---
-  duration_ms: 318.3544
+  duration_ms: 372.2324
   ...
 # Subtest: TC-06 a blocked user cannot log in
 ok 6 - TC-06 a blocked user cannot log in
   ---
-  duration_ms: 301.1348
+  duration_ms: 287.6613
   ...
 # Subtest: TC-07 protected routes require a token
 ok 7 - TC-07 protected routes require a token
   ---
-  duration_ms: 31.3027
+  duration_ms: 32.2253
   ...
 # Subtest: TC-08 a regular user cannot use administrator endpoints
 ok 8 - TC-08 a regular user cannot use administrator endpoints
   ---
-  duration_ms: 333.8129
+  duration_ms: 331.4902
   ...
 # Subtest: TC-09 logout revokes the token
 ok 9 - TC-09 logout revokes the token
   ---
-  duration_ms: 314.0018
+  duration_ms: 327.1649
   ...
 # Subtest: TC-10 a user updates their profile
 ok 10 - TC-10 a user updates their profile
   ---
-  duration_ms: 416.5279
+  duration_ms: 259.5577
   ...
 # Subtest: TC-11 a user adds, updates and deletes a language, with rule checks
 ok 11 - TC-11 a user adds, updates and deletes a language, with rule checks
   ---
-  duration_ms: 394.9571
+  duration_ms: 355.5349
   ...
 # Subtest: TC-12 partner discovery returns compatible users sorted by score and supports filters
 ok 12 - TC-12 partner discovery returns compatible users sorted by score and supports filters
   ---
-  duration_ms: 409.6744
+  duration_ms: 404.4921
   ...
 # Subtest: TC-13 a user sends a partner request; duplicates are refused
 ok 13 - TC-13 a user sends a partner request; duplicates are refused
   ---
-  duration_ms: 262.8481
+  duration_ms: 340.8971
   ...
 # Subtest: TC-14 only the receiver can accept a pending request
 ok 14 - TC-14 only the receiver can accept a pending request
   ---
-  duration_ms: 563.7522
+  duration_ms: 589.5581
   ...
 # Subtest: TC-15 accepted partners exchange messages; other users cannot read them
 ok 15 - TC-15 accepted partners exchange messages; other users cannot read them
   ---
-  duration_ms: 1067.6184
+  duration_ms: 845.2981
   ...
 # Subtest: TC-16 a user edits and deletes only their own messages
 ok 16 - TC-16 a user edits and deletes only their own messages
   ---
-  duration_ms: 454.7181
+  duration_ms: 568.2452
   ...
 # Subtest: TC-17 a user reports another user and an administrator resolves the report
 ok 17 - TC-17 a user reports another user and an administrator resolves the report
   ---
-  duration_ms: 607.3615
+  duration_ms: 503.8214
   ...
 # Subtest: TC-18 blocking a user immediately rejects their existing token
 ok 18 - TC-18 blocking a user immediately rejects their existing token
   ---
-  duration_ms: 527.2394
+  duration_ms: 662.8378
   ...
 # Subtest: TC-19 administrator manages the language catalogue
 ok 19 - TC-19 administrator manages the language catalogue
   ---
-  duration_ms: 374.9638
+  duration_ms: 288.3616
   ...
 # Subtest: TC-20 administrator searches and filters users
 ok 20 - TC-20 administrator searches and filters users
   ---
-  duration_ms: 381.736
+  duration_ms: 288.6651
   ...
 # Subtest: TC-21 a user changes their password and logs in with the new one
 ok 21 - TC-21 a user changes their password and logs in with the new one
   ---
-  duration_ms: 1237.4093
+  duration_ms: 1118.3801
   ...
 # Subtest: TC-22 deleting an account also deletes its languages and connections
 ok 22 - TC-22 deleting an account also deletes its languages and connections
   ---
-  duration_ms: 514.6047
+  duration_ms: 380.5431
   ...
 # Subtest: TC-23 unknown routes and malformed JSON return clear errors
 ok 23 - TC-23 unknown routes and malformed JSON return clear errors
   ---
-  duration_ms: 28.7615
+  duration_ms: 22.5643
   ...
 # Subtest: TC-24 a request can be cancelled by a member only, and sent again afterwards
 ok 24 - TC-24 a request can be cancelled by a member only, and sent again afterwards
   ---
-  duration_ms: 530.4463
+  duration_ms: 485.0377
   ...
 # Subtest: TC-25 password length boundaries at registration: 7 / 8 / 64 / 65 characters
 ok 25 - TC-25 password length boundaries at registration: 7 / 8 / 64 / 65 characters
   ---
-  duration_ms: 515.2415
+  duration_ms: 700.3755
   ...
 # Subtest: TC-26 profile field boundaries: display name 1/2/50/51 and bio 500/501 characters
 ok 26 - TC-26 profile field boundaries: display name 1/2/50/51 and bio 500/501 characters
   ---
-  duration_ms: 409.6491
+  duration_ms: 426.6526
   ...
 # Subtest: TC-27 message and request text boundaries: 1000/1001 and 300/301 characters
 ok 27 - TC-27 message and request text boundaries: 1000/1001 and 300/301 characters
   ---
-  duration_ms: 292.1677
+  duration_ms: 328.8803
   ...
 # Subtest: TC-28 every response uses the unified body { code, message, data }
 ok 28 - TC-28 every response uses the unified body { code, message, data }
   ---
-  duration_ms: 550.5343
+  duration_ms: 601.4753
   ...
 # Subtest: TC-29 pagination boundaries on the administrator user list
 ok 29 - TC-29 pagination boundaries on the administrator user list
   ---
-  duration_ms: 354.4112
+  duration_ms: 249.0631
   ...
 # Subtest: TC-30 the API contract is published as OpenAPI and Swagger UI
 ok 30 - TC-30 the API contract is published as OpenAPI and Swagger UI
   ---
-  duration_ms: 51.3054
+  duration_ms: 18.9114
   ...
 # Subtest: TC-31 list and delete endpoints: language search, connection filters, admin deletes
 ok 31 - TC-31 list and delete endpoints: language search, connection filters, admin deletes
   ---
-  duration_ms: 561.4599
+  duration_ms: 535.5069
   ...
 # Subtest: TC-32 public homepage statistics are anonymous and match the database
 ok 32 - TC-32 public homepage statistics are anonymous and match the database
   ---
-  duration_ms: 379.7994
+  duration_ms: 265.2884
   ...
 # Subtest: TC-33 API responses carry security headers and do not reveal the framework
 ok 33 - TC-33 API responses carry security headers and do not reveal the framework
   ---
-  duration_ms: 5.2557
+  duration_ms: 8.2397
   ...
 # Subtest: TC-34 the Authorization header: scheme in any case is accepted, other schemes are refused
 ok 34 - TC-34 the Authorization header: scheme in any case is accepted, other schemes are refused
   ---
-  duration_ms: 325.0046
+  duration_ms: 242.1684
   ...
 # Subtest: TC-35 after 5 wrong passwords the login is refused with 429, even with the right password
 ok 35 - TC-35 after 5 wrong passwords the login is refused with 429, even with the right password
   ---
-  duration_ms: 1699.373
+  duration_ms: 1476.0904
   ...
 # Subtest: TC-36 a report without a reason is rejected
 ok 36 - TC-36 a report without a reason is rejected
   ---
-  duration_ms: 237.8756
+  duration_ms: 216.3437
+  ...
+# Subtest: TC-37 sending an empty message is rejected without creating one
+ok 37 - TC-37 sending an empty message is rejected without creating one
+  ---
+  duration_ms: 859.4273
+  ...
+# Subtest: TC-38 a blank edit is rejected and preserves the original message
+ok 38 - TC-38 a blank edit is rejected and preserves the original message
+  ---
+  duration_ms: 639.8843
+  ...
+# Subtest: TC-39 an outsider cannot send a message to an accepted connection
+ok 39 - TC-39 an outsider cannot send a message to an accepted connection
+  ---
+  duration_ms: 799.0164
+  ...
+# Subtest: TC-40 a pending connection has no readable chat history
+ok 40 - TC-40 a pending connection has no readable chat history
+  ---
+  duration_ms: 584.1578
+  ...
+# Subtest: TC-41 reading a chat marks only incoming messages as read
+ok 41 - TC-41 reading a chat marks only incoming messages as read
+  ---
+  duration_ms: 580.9121
+  ...
+# Subtest: TC-42 polling after a message ID returns only newer messages
+ok 42 - TC-42 polling after a message ID returns only newer messages
+  ---
+  duration_ms: 315.2069
+  ...
+# Subtest: TC-43 deleting a message removes it and a second deletion returns 404
+ok 43 - TC-43 deleting a message removes it and a second deletion returns 404
+  ---
+  duration_ms: 332.8499
+  ...
+# Subtest: TC-44 a user cannot report their own account
+ok 44 - TC-44 a user cannot report their own account
+  ---
+  duration_ms: 290.6729
+  ...
+# Subtest: TC-45 a second open report about the same user is rejected
+ok 45 - TC-45 a second open report about the same user is rejected
+  ---
+  duration_ms: 312.1882
+  ...
+# Subtest: TC-46 regular users cannot review or delete reports
+ok 46 - TC-46 regular users cannot review or delete reports
+  ---
+  duration_ms: 316.6371
+  ...
+# Subtest: TC-47 report filters and resolution timestamps follow status changes
+ok 47 - TC-47 report filters and resolution timestamps follow status changes
+  ---
+  duration_ms: 601.8993
   ...
 # Subtest: UT-26 the login limiter locks after 5 failures, unlocks after 15 minutes and resets on success
-ok 37 - UT-26 the login limiter locks after 5 failures, unlocks after 15 minutes and resets on success
+ok 48 - UT-26 the login limiter locks after 5 failures, unlocks after 15 minutes and resets on success
   ---
-  duration_ms: 3.4795
+  duration_ms: 3.6511
   ...
 # Subtest: UT-01 mutual exchange gets the maximum score of 100
-ok 38 - UT-01 mutual exchange gets the maximum score of 100
+ok 49 - UT-01 mutual exchange gets the maximum score of 100
   ---
-  duration_ms: 5.8335
+  duration_ms: 5.7244
   ...
 # Subtest: UT-02 partner who only speaks my target language scores 50
-ok 39 - UT-02 partner who only speaks my target language scores 50
+ok 50 - UT-02 partner who only speaks my target language scores 50
   ---
-  duration_ms: 0.3695
+  duration_ms: 0.4721
   ...
 # Subtest: UT-03 partner who only learns my native language scores 40
-ok 40 - UT-03 partner who only learns my native language scores 40
+ok 51 - UT-03 partner who only learns my native language scores 40
   ---
-  duration_ms: 0.3309
+  duration_ms: 0.3888
   ...
 # Subtest: UT-04 users without any language overlap are not compatible
-ok 41 - UT-04 users without any language overlap are not compatible
+ok 52 - UT-04 users without any language overlap are not compatible
   ---
-  duration_ms: 0.341
+  duration_ms: 0.4225
   ...
 # Subtest: UT-20 a user without any language gets no match in either direction
-ok 42 - UT-20 a user without any language gets no match in either direction
+ok 53 - UT-20 a user without any language gets no match in either direction
   ---
-  duration_ms: 0.6085
+  duration_ms: 0.7088
   ...
 # Subtest: UT-05 sortMatches orders by score, then by newest account
-ok 43 - UT-05 sortMatches orders by score, then by newest account
+ok 54 - UT-05 sortMatches orders by score, then by newest account
   ---
-  duration_ms: 95.3053
+  duration_ms: 100.4892
   ...
 # Subtest: UT-21 several shared languages are all listed but the score stays at 100
-ok 44 - UT-21 several shared languages are all listed but the score stays at 100
+ok 55 - UT-21 several shared languages are all listed but the score stays at 100
   ---
-  duration_ms: 0.7464
+  duration_ms: 0.9236
   ...
 # Subtest: UT-22 sortMatches returns a new array and keeps the original order unchanged
-ok 45 - UT-22 sortMatches returns a new array and keeps the original order unchanged
+ok 56 - UT-22 sortMatches returns a new array and keeps the original order unchanged
   ---
-  duration_ms: 7.917
+  duration_ms: 0.7685
   ...
 # Subtest: UT-23 the three score parts add up to 100 and teaching is worth more than learning
-ok 46 - UT-23 the three score parts add up to 100 and teaching is worth more than learning
+ok 57 - UT-23 the three score parts add up to 100 and teaching is worth more than learning
   ---
-  duration_ms: 1.0518
+  duration_ms: 0.7468
   ...
 # Subtest: UT-13 each HttpError helper sets its HTTP status and default business code
-ok 47 - UT-13 each HttpError helper sets its HTTP status and default business code
+ok 58 - UT-13 each HttpError helper sets its HTTP status and default business code
   ---
-  duration_ms: 8.474
+  duration_ms: 7.2209
   ...
 # Subtest: UT-14 ok() and created() wrap data in { code: 0, message, data }
-ok 48 - UT-14 ok() and created() wrap data in { code: 0, message, data }
+ok 59 - UT-14 ok() and created() wrap data in { code: 0, message, data }
   ---
-  duration_ms: 0.8482
+  duration_ms: 0.6941
   ...
 # Subtest: UT-15 the global error handler converts every error type into the unified body
-ok 49 - UT-15 the global error handler converts every error type into the unified body
+ok 60 - UT-15 the global error handler converts every error type into the unified body
   ---
-  duration_ms: 1.0802
+  duration_ms: 0.9471
   ...
 # [config] JWT_SECRET is not set. Using an insecure development secret.
 # Subtest: UT-10 a signed JWT can be verified and contains id, role and token version
-ok 50 - UT-10 a signed JWT can be verified and contains id, role and token version
+ok 61 - UT-10 a signed JWT can be verified and contains id, role and token version
   ---
-  duration_ms: 25.1794
+  duration_ms: 28.5992
   ...
 # Subtest: UT-11 a modified JWT is rejected
-ok 51 - UT-11 a modified JWT is rejected
+ok 62 - UT-11 a modified JWT is rejected
   ---
-  duration_ms: 51.0083
+  duration_ms: 7.1215
   ...
 # Subtest: UT-12 parsePagination applies defaults and limits
-ok 52 - UT-12 parsePagination applies defaults and limits
+ok 63 - UT-12 parsePagination applies defaults and limits
   ---
-  duration_ms: 2.4431
+  duration_ms: 1.9744
   ...
 # Subtest: UT-19 parsePagination boundaries: pageSize 0 / 1 / 50 / 51 and invalid page numbers
-ok 53 - UT-19 parsePagination boundaries: pageSize 0 / 1 / 50 / 51 and invalid page numbers
+ok 64 - UT-19 parsePagination boundaries: pageSize 0 / 1 / 50 / 51 and invalid page numbers
   ---
-  duration_ms: 0.6159
+  duration_ms: 0.446
   ...
 # Subtest: UT-24 a token with the "none" algorithm or another secret is rejected
-ok 54 - UT-24 a token with the "none" algorithm or another secret is rejected
+ok 65 - UT-24 a token with the "none" algorithm or another secret is rejected
   ---
-  duration_ms: 10.5556
+  duration_ms: 15.5921
   ...
 # Subtest: UT-25 an expired token is rejected
-ok 55 - UT-25 an expired token is rejected
+ok 66 - UT-25 an expired token is rejected
   ---
-  duration_ms: 6.6421
+  duration_ms: 17.7908
   ...
 # Subtest: UT-06 validate trims strings and keeps only declared fields
-ok 56 - UT-06 validate trims strings and keeps only declared fields
+ok 67 - UT-06 validate trims strings and keeps only declared fields
   ---
-  duration_ms: 7.9715
+  duration_ms: 4.9214
   ...
 # Subtest: UT-07 validate reports every invalid field with a 400 error
-ok 57 - UT-07 validate reports every invalid field with a 400 error
+ok 68 - UT-07 validate reports every invalid field with a 400 error
   ---
-  duration_ms: 1.3061
+  duration_ms: 4.0902
   ...
 # Subtest: UT-08 password rule requires 8+ characters with a letter and a digit
-ok 58 - UT-08 password rule requires 8+ characters with a letter and a digit
+ok 69 - UT-08 password rule requires 8+ characters with a letter and a digit
   ---
-  duration_ms: 0.578
+  duration_ms: 0.5596
   ...
 # Subtest: UT-09 parseId accepts positive integers and rejects anything else
-ok 59 - UT-09 parseId accepts positive integers and rejects anything else
+ok 70 - UT-09 parseId accepts positive integers and rejects anything else
   ---
-  duration_ms: 2.3119
+  duration_ms: 2.4655
   ...
 # Subtest: UT-16 string length boundaries: min-1 / min / max / max+1
-ok 60 - UT-16 string length boundaries: min-1 / min / max / max+1
+ok 71 - UT-16 string length boundaries: min-1 / min / max / max+1
   ---
-  duration_ms: 7.7713
+  duration_ms: 0.8138
   ...
 # Subtest: UT-17 integer equivalence classes: valid, below minimum, decimal, text
-ok 61 - UT-17 integer equivalence classes: valid, below minimum, decimal, text
+ok 72 - UT-17 integer equivalence classes: valid, below minimum, decimal, text
   ---
-  duration_ms: 0.8751
+  duration_ms: 0.854
   ...
 # Subtest: UT-18 password pattern boundaries: 7 / 8 / 64 / 65 characters
-ok 62 - UT-18 password pattern boundaries: 7 / 8 / 64 / 65 characters
+ok 73 - UT-18 password pattern boundaries: 7 / 8 / 64 / 65 characters
   ---
-  duration_ms: 0.4099
+  duration_ms: 0.3918
   ...
-1..62
-# tests 62
+1..73
+# tests 73
 # suites 0
-# pass 62
+# pass 73
 # fail 0
 # cancelled 0
 # skipped 0
 # todo 0
-# duration_ms 17733.2483
+# duration_ms 16958.6111
