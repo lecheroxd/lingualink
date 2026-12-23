@@ -422,3 +422,16 @@ test('TC-33 API responses carry security headers and do not reveal the framework
   assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
   assert.equal(response.headers.get('cache-control'), 'no-store');
 });
+
+test('TC-34 the Authorization header: scheme in any case is accepted, other schemes are refused', async () => {
+  const token = await api.login('youssef@example.com');
+  const me = (authorization) => fetch(`${api.baseUrl}/auth/me`, { headers: { Authorization: authorization } });
+  assert.equal((await me(`bearer ${token}`)).status, 200);
+  assert.equal((await me(`  BEARER   ${token}  `)).status, 200);
+  const basic = await me(`Basic ${token}`);
+  assert.equal(basic.status, 401);
+  assert.equal((await basic.json()).code, 40101);
+  const empty = await me('Bearer');
+  assert.equal(empty.status, 401);
+  assert.equal((await empty.json()).code, 40101);
+});
