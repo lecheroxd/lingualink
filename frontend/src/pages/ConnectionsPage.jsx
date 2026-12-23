@@ -2,7 +2,7 @@
  * Partner requests (received / sent) and current exchange partners.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { App as AntApp, Badge, Button, Card, Empty, List, Popconfirm, Space, Tabs, Tag, Typography } from 'antd';
 import { CheckOutlined, CloseOutlined, MessageOutlined } from '@ant-design/icons';
 import { connectionApi } from '../api/services';
@@ -10,6 +10,8 @@ import { getErrorMessage } from '../api/client';
 import { fromNow } from '../utils/format';
 import UserAvatar from '../components/UserAvatar';
 import PageError from '../components/PageError';
+
+const TAB_KEYS = ['received', 'sent', 'partners'];
 
 function PartnerLine({ connection }) {
   const { partner } = connection;
@@ -33,6 +35,9 @@ function PartnerLine({ connection }) {
 export default function ConnectionsPage() {
   const { message } = AntApp.useApp();
   const navigate = useNavigate();
+  // The open tab is kept in the address (/connections?tab=sent), so the dashboard can link to one tab
+  const [searchParams, setSearchParams] = useSearchParams();
+  const activeTab = TAB_KEYS.includes(searchParams.get('tab')) ? searchParams.get('tab') : 'received';
   const [connections, setConnections] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [busyId, setBusyId] = useState(null);
@@ -124,7 +129,7 @@ export default function ConnectionsPage() {
       </div>
       {error && <PageError message={error} onRetry={load} />}
       <Card>
-        <Tabs items={tabs} defaultActiveKey="received" />
+        <Tabs items={tabs} activeKey={activeTab} onChange={(key) => setSearchParams({ tab: key }, { replace: true })} />
       </Card>
     </div>
   );

@@ -42,9 +42,9 @@ export default function DashboardPage() {
     .filter(Boolean);
 
   const statCards = dashboard && [
-    { title: 'Exchange partners', value: dashboard.stats.partners, icon: <TeamOutlined />, link: '/connections' },
-    { title: 'Requests to answer', value: dashboard.stats.pendingReceived, icon: <ClockCircleOutlined />, link: '/connections' },
-    { title: 'Requests sent', value: dashboard.stats.pendingSent, icon: <SendOutlined />, link: '/connections' },
+    { title: 'Exchange partners', value: dashboard.stats.partners, icon: <TeamOutlined />, link: '/connections?tab=partners' },
+    { title: 'Requests to answer', value: dashboard.stats.pendingReceived, icon: <ClockCircleOutlined />, link: '/connections?tab=received' },
+    { title: 'Requests sent', value: dashboard.stats.pendingSent, icon: <SendOutlined />, link: '/connections?tab=sent' },
     { title: 'Unread messages', value: dashboard.stats.unreadMessages, icon: <MailOutlined />, link: '/messages' },
   ];
 
