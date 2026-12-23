@@ -69,3 +69,12 @@ test('TC-53 a declined connection cannot be used for chat', async () => {
   }
 });
 
+test('TC-54 reports cannot target a missing user or the administrator', async () => {
+  const token = await api.login('hana@example.com');
+  for (const reportedUserId of [9999, 1]) {
+    const response = await api.request('POST', '/reports', { token, body: { reportedUserId, reason: 'spam' } });
+    assert.equal(response.status, 404);
+    assert.equal(response.message, 'User not found');
+  }
+});
+
