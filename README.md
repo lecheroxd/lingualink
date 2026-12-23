@@ -45,7 +45,7 @@ privately. Administrators manage users, the language catalogue and user reports.
 - Public homepage for visitors: illustrations, how it works, live anonymous counters and the most practised languages (`GET /api/public/stats`)
 - Live updates while logged in: unread-message and request badges in the menu, notifications and the unread count in the tab title (refreshed every 15 s)
 - Dashboard greeting by time of day, "hello" in the languages you learn and an exchange tip of the day
-- 55 automated backend tests (32 API functional + 23 unit, including boundary-value cases) and 25 browser UI tests
+- 61 automated backend tests (35 API functional + 26 unit, including boundary-value cases) and 25 browser UI tests
 
 ## Prerequisites
 
