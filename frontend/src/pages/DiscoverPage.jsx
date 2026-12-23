@@ -58,6 +58,12 @@ export default function DiscoverPage() {
     setPage(1);
   };
 
+  // The pagination is below the cards: go back to the top so the new page is visible
+  const changePage = (newPage) => {
+    setPage(newPage);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   const updateConnection = (partnerId, connection) => {
     setResult((current) => ({
       ...current,
@@ -142,7 +148,7 @@ export default function DiscoverPage() {
             current={page}
             pageSize={PAGE_SIZE}
             total={result.total}
-            onChange={setPage}
+            onChange={changePage}
             showSizeChanger={false}
           />
         )}
