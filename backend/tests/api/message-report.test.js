@@ -109,3 +109,20 @@ test('TC-46 regular users cannot review or delete reports', async () => {
   assert.equal((await api.request('DELETE', '/admin/reports/1', { token })).status, 403);
 });
 
+test('TC-47 report filters and resolution timestamps follow status changes', async () => {
+  const reporter = await api.login('sofia@example.com');
+  const created = await api.request('POST', '/reports', { token: reporter, body: { reportedUserId: 4, reason: 'spam' } });
+  assert.equal(created.status, 201);
+  const id = created.data.report.id;
+  const admin = await api.login('admin@lingualink.com', 'Admin@123');
+  const open = await api.request('GET', '/admin/reports?status=open', { token: admin });
+  assert.ok(open.data.reports.some((item) => item.id === id));
+  const resolved = await api.request('PUT', `/admin/reports/${id}`, { token: admin, body: { status: 'resolved' } });
+  assert.equal(resolved.status, 200);
+  assert.ok(resolved.data.report.resolvedAt);
+  const resolvedList = await api.request('GET', '/admin/reports?status=resolved', { token: admin });
+  assert.ok(resolvedList.data.reports.some((item) => item.id === id));
+  const reopened = await api.request('PUT', `/admin/reports/${id}`, { token: admin, body: { status: 'open' } });
+  assert.equal(reopened.status, 200);
+  assert.equal(reopened.data.report.resolvedAt, null);
+});
