@@ -1,5 +1,16 @@
 /**
  * Authentication and role-based access control (RBAC) middleware.
+ *
+ * 401 Unauthorized = "we do not know who you are"; 403 Forbidden = "we know
+ * who you are, but you may not do this". The business code tells the cases apart:
+ *
+ *   situation                                   status  code
+ *   no token / not "Bearer <token>"             401     40101 AUTH_REQUIRED
+ *   bad signature, expired, revoked by logout   401     40102 INVALID_TOKEN
+ *   account blocked by an administrator         403     40302 ACCOUNT_BLOCKED
+ *   logged in, but the role is not allowed      403     40301 FORBIDDEN
+ *
+ * The frontend logs the user out only for 40101 and 40102 (see BUG-06).
  */
 const userMapper = require('../mappers/user.mapper');
 const { verifyToken } = require('../utils/token');
