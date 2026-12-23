@@ -18,10 +18,14 @@ const { reportsRouter, adminReportsRouter } = require('./routes/reports.routes')
 const adminRoutes = require('./routes/admin.routes');
 const publicRoutes = require('./routes/public.routes');
 const { notFoundHandler, errorHandler } = require('./middleware/errorHandler');
+const securityHeaders = require('./middleware/securityHeaders');
 const { ok } = require('./utils/response');
 
 const app = express();
+// Do not tell clients which framework the server uses
+app.disable('x-powered-by');
 
+app.use(securityHeaders);
 app.use(cors({ origin: config.corsOrigin }));
 app.use(express.json({ limit: '100kb' }));
 
