@@ -39,3 +39,14 @@ test('TC-50 non-string message content is rejected', async () => {
   }
 });
 
+test('TC-51 a recipient cannot delete a message sent by their partner', async () => {
+  const hana = await api.login('hana@example.com');
+  const kenji = await api.login('kenji@example.com');
+  const sent = await api.request('POST', '/connections/5/messages', { token: hana, body: { content: 'Keep this' } });
+  assert.equal(sent.status, 201);
+  const id = sent.data.message.id;
+  assert.equal((await api.request('DELETE', `/messages/${id}`, { token: kenji })).status, 403);
+  const history = await api.request('GET', '/connections/5/messages', { token: hana });
+  assert.ok(history.data.messages.some((item) => item.id === id));
+});
+
