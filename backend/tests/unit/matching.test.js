@@ -60,3 +60,15 @@ test('UT-05 sortMatches orders by score, then by newest account', () => {
   ]);
   assert.deepEqual(sorted.map((item) => item.id), [2, 3, 1]);
 });
+
+test('UT-21 several shared languages are all listed but the score stays at 100', () => {
+  const french = { languageId: 3, name: 'French' };
+  const amina = { native: [arabic, french], learning: [english, spanish] };
+  const carlos = { native: [english, spanish], learning: [arabic, french] };
+
+  const result = computeMatch(amina, carlos);
+  assert.equal(result.score, 100);
+  assert.equal(result.matchType, 'mutual');
+  assert.deepEqual(result.canTeachYou, ['English', 'Spanish']);
+  assert.deepEqual(result.wantsYourLanguage, ['Arabic', 'French']);
+});
