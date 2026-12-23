@@ -62,3 +62,16 @@ test('TC-41 reading a chat marks only incoming messages as read', async () => {
   assert.ok(receiverView.data.messages.find((message) => message.id === id).readAt);
 });
 
+test('TC-42 polling after a message ID returns only newer messages', async () => {
+  const token = await api.login('hana@example.com');
+  const send = (content) => api.request('POST', '/connections/5/messages', { token, body: { content } });
+  const first = await send('Cursor first');
+  const second = await send('Cursor second');
+  assert.equal(first.status, 201);
+  assert.equal(second.status, 201);
+  const poll = await api.request('GET', `/connections/5/messages?afterId=${first.data.message.id}`, { token });
+  assert.equal(poll.status, 200);
+  assert.ok(poll.data.messages.some((message) => message.id === second.data.message.id));
+  assert.ok(poll.data.messages.every((message) => message.id > first.data.message.id));
+});
+
