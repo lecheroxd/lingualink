@@ -20,3 +20,17 @@ test('TC-37 sending an empty message is rejected without creating one', async ()
   assert.equal(afterList.data.messages.length, beforeList.data.messages.length);
 });
 
+test('TC-38 a blank edit is rejected and preserves the original message', async () => {
+  const token = await api.login('hana@example.com');
+  const sent = await api.request('POST', '/connections/5/messages', { token, body: { content: 'Original text' } });
+  assert.equal(sent.status, 201);
+  const id = sent.data.message.id;
+  const edited = await api.request('PUT', `/messages/${id}`, { token, body: { content: '   ' } });
+  assert.equal(edited.status, 400);
+  assert.equal(edited.data.content, 'content is required');
+  const history = await api.request('GET', '/connections/5/messages', { token });
+  const message = history.data.messages.find((item) => item.id === id);
+  assert.equal(message.content, 'Original text');
+  assert.equal(message.isEdited, false);
+});
+
