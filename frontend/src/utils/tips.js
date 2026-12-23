@@ -21,9 +21,17 @@ export const EXCHANGE_TIPS = [
   'Thank your partner for every correction. A friendly exchange lasts longer than a perfect one.',
 ];
 
-/** Same tip for the whole day, a different one tomorrow. */
+const MS_PER_DAY = 24 * 60 * 60 * 1000;
+
+/**
+ * Same tip for the whole day, a different one tomorrow.
+ * The day is counted from the user's local date (year, month, day), so the
+ * tip changes at local midnight. Counting from date.getTime() alone would use
+ * UTC days, and in China (UTC+8) the tip would change at 8:00 in the morning.
+ */
 export function tipOfTheDay(date = new Date()) {
-  const dayNumber = Math.floor(date.getTime() / 86400000);
+  const localDay = Date.UTC(date.getFullYear(), date.getMonth(), date.getDate());
+  const dayNumber = Math.floor(localDay / MS_PER_DAY);
   return dayNumber % EXCHANGE_TIPS.length;
 }
 
