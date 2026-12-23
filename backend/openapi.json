@@ -152,7 +152,7 @@
     },
     "/auth/login": {
       "post": {
-        "summary": "Log in, receive a JWT",
+        "summary": "Log in, receive a JWT (5 wrong passwords in 15 min -> 429)",
         "tags": [
           "auth"
         ],
@@ -212,6 +212,16 @@
           },
           "403": {
             "description": "Forbidden (no permission or blocked)",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many failed login attempts (code 42901)",
             "content": {
               "application/json": {
                 "schema": {
