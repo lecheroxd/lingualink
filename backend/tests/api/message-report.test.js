@@ -34,3 +34,12 @@ test('TC-38 a blank edit is rejected and preserves the original message', async 
   assert.equal(message.isEdited, false);
 });
 
+test('TC-39 an outsider cannot send a message to an accepted connection', async () => {
+  const outsider = await api.login('youssef@example.com');
+  const response = await api.request('POST', '/connections/5/messages', { token: outsider, body: { content: 'Intrusion' } });
+  assert.equal(response.status, 403);
+  const member = await api.login('hana@example.com');
+  const history = await api.request('GET', '/connections/5/messages', { token: member });
+  assert.ok(history.data.messages.every((message) => message.content !== 'Intrusion'));
+});
+
