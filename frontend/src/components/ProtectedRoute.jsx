@@ -14,7 +14,8 @@ export default function ProtectedRoute({ role }) {
     return <div className="center-screen"><Spin size="large" /></div>;
   }
   if (!user) {
-    return <Navigate to="/login" replace state={{ from: location.pathname }} />;
+    // Remember the full address (with ?filters) to come back to it after login
+    return <Navigate to="/login" replace state={{ from: location.pathname + location.search }} />;
   }
   if (role && user.role !== role) {
     return <Navigate to={user.role === 'admin' ? '/admin' : '/dashboard'} replace />;
