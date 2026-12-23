@@ -18,5 +18,6 @@ module.exports = {
   ROUTE_NOT_FOUND: 40402, // the URL does not exist
   CONFLICT: 40901, // duplicate or state conflict
   CONSTRAINT_VIOLATION: 40902, // a database constraint refused the change
+  TOO_MANY_LOGIN_ATTEMPTS: 42901, // too many wrong passwords, wait before trying again
   INTERNAL_ERROR: 50001,
 };

@@ -28,5 +28,6 @@ const forbidden = (message = 'You do not have permission to perform this action'
   new HttpError(403, message, undefined, code);
 const notFound = (message = 'Resource not found') => new HttpError(404, message);
 const conflict = (message) => new HttpError(409, message);
+const tooManyRequests = (message, code) => new HttpError(429, message, undefined, code);
 
-module.exports = { HttpError, badRequest, unauthorized, forbidden, notFound, conflict };
+module.exports = { HttpError, badRequest, unauthorized, forbidden, notFound, conflict, tooManyRequests };

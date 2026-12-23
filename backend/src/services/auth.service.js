@@ -10,7 +10,8 @@ const languageMapper = require('../mappers/language.mapper');
 const { getUserLanguages } = require('./userLanguage.service');
 const { toPublicUser } = require('../models/user.model');
 const { signToken } = require('../utils/token');
-const { badRequest, unauthorized, forbidden, conflict } = require('../utils/httpError');
+const { badRequest, unauthorized, forbidden, conflict, tooManyRequests } = require('../utils/httpError');
+const { loginLimiter } = require('../utils/loginLimiter');
 const CODES = require('../utils/errorCodes');
 const { NATIVE_LEVEL } = require('../utils/constants');
 
@@ -45,13 +46,24 @@ async function register(data) {
   return { token: signToken(userMapper.findById(userId)), user: getProfile(userId) };
 }
 
-async function login(email, password) {
-  const user = userMapper.findByEmail(email.toLowerCase());
+async function login(rawEmail, password) {
+  const email = rawEmail.toLowerCase();
+  // Too many wrong passwords for this email: refuse before checking the password again
+  const waitMinutes = loginLimiter.lockedMinutes(email);
+  if (waitMinutes > 0) {
+    throw tooManyRequests(
+      `Too many failed login attempts. Try again in ${waitMinutes} minute${waitMinutes === 1 ? '' : 's'}.`,
+      CODES.TOO_MANY_LOGIN_ATTEMPTS
+    );
+  }
+  const user = userMapper.findByEmail(email);
   // Same message for unknown email and wrong password, so accounts cannot be discovered
   const passwordMatches = user ? await bcrypt.compare(password, user.password_hash) : false;
   if (!passwordMatches) {
+    loginLimiter.recordFailure(email);
     throw unauthorized('Invalid email or password', CODES.INVALID_CREDENTIALS);
   }
+  loginLimiter.reset(email);
   if (user.status === 'blocked') {
     throw forbidden('Your account has been blocked by an administrator', CODES.ACCOUNT_BLOCKED);
   }
