@@ -1,6 +1,8 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const { computeMatch, sortMatches } = require('../../src/utils/matching');
+const {
+  computeMatch, sortMatches, SCORE_CAN_TEACH, SCORE_WANTS_YOURS, SCORE_MUTUAL_BONUS,
+} = require('../../src/utils/matching');
 
 const arabic = { languageId: 2, name: 'Arabic' };
 const english = { languageId: 1, name: 'English' };
@@ -84,4 +86,10 @@ test('UT-22 sortMatches returns a new array and keeps the original order unchang
   assert.deepEqual(original.map((item) => item.id), [1, 2]);
   assert.deepEqual(sorted.map((item) => item.id), [2, 1]);
   assert.deepEqual(sortMatches([]), []);
+});
+
+test('UT-23 the three score parts add up to 100 and teaching is worth more than learning', () => {
+  // The interface says "100 = perfect two-way exchange", so the total must stay 100
+  assert.equal(SCORE_CAN_TEACH + SCORE_WANTS_YOURS + SCORE_MUTUAL_BONUS, 100);
+  assert.ok(SCORE_CAN_TEACH > SCORE_WANTS_YOURS);
 });
