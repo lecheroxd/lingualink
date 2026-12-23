@@ -32,6 +32,13 @@ const FEATURES = [
 
 const FAQ = [
   { key: 'free', label: 'Is LinguaLink free?', children: 'Yes. LinguaLink is a university project (Software Project Training, topic T-04) and accounts cost nothing.' },
+  {
+    key: 'matching',
+    label: 'How are partners matched?',
+    children: 'Each partner gets a score out of 100. A partner whose native language is one you are learning gets 50 points. '
+      + 'A partner who is learning your native language gets 40 points. When both are true, you can help each other, '
+      + 'so the exchange gets 10 bonus points and reaches 100. Partners with the highest score are shown first.',
+  },
   { key: 'who', label: 'Who can see my messages?', children: 'Only you and your accepted partner. You can edit or delete any message you sent.' },
   { key: 'languages', label: 'Which languages can I practise?', children: 'Every language in the catalogue below. Administrators can add new languages to the catalogue.' },
   { key: 'safety', label: 'What if someone behaves badly?', children: 'Use "Report" on their profile. An administrator reviews the report and can block the account.' },
