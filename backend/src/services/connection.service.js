@@ -1,5 +1,18 @@
 /**
  * Business rules for partner requests: send, accept/decline, cancel/remove.
+ *
+ * Life of a connection (one row in the connections table):
+ *
+ *   A sends a request ──> pending ──(B accepts)──> accepted  (they can chat)
+ *                            │
+ *                            └────(B declines)──> declined
+ *
+ * - Only B (the receiver) can accept or decline, and only while it is pending.
+ * - There is never more than one row between two users, so a new request is
+ *   refused while any row exists, whatever its status.
+ * - Deleting the row is used for three actions in the interface:
+ *   A cancels a pending request, A removes a declined request, or either
+ *   member removes an accepted partner. After that, a new request is possible.
  */
 const connectionMapper = require('../mappers/connection.mapper');
 const userMapper = require('../mappers/user.mapper');
