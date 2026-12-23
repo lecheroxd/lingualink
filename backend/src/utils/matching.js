@@ -7,6 +7,26 @@
  *   - the candidate is learning a language the user speaks natively
  *     ("wants to learn your language"), worth 40 points.
  * When both are true the exchange is mutual and earns 10 bonus points (max 100).
+ *
+ * Why 50 is more than 40: the main reason to use LinguaLink is to learn a
+ * language, so a partner who can teach you is worth a little more to you than
+ * a partner who only wants to learn your language.
+ *
+ * Example. Youssef speaks Arabic (native) and learns English.
+ *   - Emily speaks English and learns Arabic:
+ *       can teach him English          +50
+ *       wants to learn his Arabic      +40
+ *       both are true (mutual bonus)   +10
+ *       total                          100  -> matchType 'mutual'
+ *   - John speaks English and learns Spanish:
+ *       can teach him English          +50  -> 50, 'can_teach_you'
+ *   - Anna speaks German and learns Arabic:
+ *       wants to learn his Arabic      +40  -> 40, 'wants_your_language'
+ *   - Li Wei speaks Chinese and learns Spanish:
+ *       no overlap                       0  -> not shown as a partner
+ *
+ * Several shared languages do not add up: each rule counts once, so the
+ * score is always one of 0, 40, 50 or 100.
  */
 const SCORE_CAN_TEACH = 50;
 const SCORE_WANTS_YOURS = 40;
