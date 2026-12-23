@@ -127,19 +127,49 @@ LinguaLink/
                         diagrams, wireframes, screenshots, Postman collection
 ```
 
+## Login and security
+
+1. **Log in:** `POST /api/auth/login` checks the password against its bcrypt hash (cost 10) and returns a JWT.
+   The token contains the user id, the role and a *token version*; it is signed with `JWT_SECRET` (HS256 only)
+   and expires after `JWT_EXPIRES_IN` (2 hours by default).
+2. **Use the token:** the frontend keeps it in `localStorage` and sends `Authorization: Bearer <token>` with every request.
+3. **Check on every request:** `backend/src/middleware/auth.js` verifies the signature and expiry, reloads the user and
+   compares the token version. Blocked accounts are refused at once; administrator routes also check the role.
+4. **Log out:** the user's token version is increased, so every older token stops working, even before it expires.
+
+Other protections:
+
+- 5 wrong passwords for one email within 15 minutes lock the login for that email (HTTP 429, code 42901).
+- Unknown email and wrong password get the same message, so accounts cannot be discovered.
+- Passwords and hashes are never returned by the API; SQL uses prepared statements only.
+- Security headers on every response (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`,
+  `Cache-Control: no-store`), no `X-Powered-By` header.
+- In production the server refuses to start without a `JWT_SECRET` of at least 32 characters.
+
+| Situation | HTTP | Code |
+|---|---|---|
+| No token / not `Bearer <token>` | 401 | 40101 |
+| Invalid, expired or logged-out token | 401 | 40102 |
+| Wrong email or password | 401 | 40103 |
+| Logged in, but not allowed (e.g. a learner on an admin route) | 403 | 40301 |
+| Account blocked by an administrator | 403 | 40302 |
+| Too many failed logins | 429 | 42901 |
+
+The frontend ends the session only for 40101 and 40102; for 40103 it just shows the message.
+
 ## REST API
 
 Base URL `http://localhost:5000/api`. Protected endpoints need `Authorization: Bearer <token>`.
 Every JSON response has the form `{ "code": 0, "message": "ok", "data": { ... } }`. Errors use the same body with a
 business code that starts with the HTTP status, e.g. `{ "code": 40401, "message": "User not found", "data": null }`
 (40001 validation - `data` lists the fields, 40101 no token, 40102 invalid token, 40103 wrong password, 40301 forbidden,
-40302 blocked, 40901 conflict, 50001 server error). DELETE requests answer 204 without a body.
+40302 blocked, 40901 conflict, 42901 too many failed logins, 50001 server error). DELETE requests answer 204 without a body.
 Parameters and responses are documented in D-2, section 6.
 
 | # | Method | Path | Access | Description |
 |---|---|---|---|---|
 | 1 | `POST` | `/api/auth/register` | Public | Create a learner account |
-| 2 | `POST` | `/api/auth/login` | Public | Log in, receive a JWT |
+| 2 | `POST` | `/api/auth/login` | Public | Log in, receive a JWT (5 wrong passwords in 15 min -> 429) |
 | 3 | `POST` | `/api/auth/logout` | User, Admin | Revoke all tokens of the user |
 | 4 | `GET` | `/api/auth/me` | User, Admin | Current user with languages |
 | 5 | `PUT` | `/api/users/me` | User, Admin | Update own profile |
@@ -190,6 +220,7 @@ Parameters and responses are documented in D-2, section 6.
 - Chat messages are refreshed by polling every 4 seconds (no WebSocket).
 - No profile pictures, no email verification or password reset by email.
 - The application is run locally; it is not deployed to a cloud server.
+- The failed-login counters are kept in memory, so they reset when the backend restarts.
 
 ## Credits (open-source libraries)
 

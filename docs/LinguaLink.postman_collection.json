@@ -46,7 +46,7 @@
           }
         },
         {
-          "name": "POST /api/auth/login - Log in, receive a JWT",
+          "name": "POST /api/auth/login - Log in, receive a JWT (5 wrong passwords in 15 min -> 429)",
           "request": {
             "method": "POST",
             "header": [
@@ -65,7 +65,7 @@
                 "login"
               ]
             },
-            "description": "Access: Public. Params/body: body: email, password. Success: 200 {token, user}. Errors: 400, 401, 403.",
+            "description": "Access: Public. Params/body: body: email, password. Success: 200 {token, user}. Errors: 400, 401, 403, 429.",
             "body": {
               "mode": "raw",
               "raw": "{\n  \"email\": \"youssef@example.com\",\n  \"password\": \"Password@123\"\n}"
