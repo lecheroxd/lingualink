@@ -412,3 +412,13 @@ test('TC-32 public homepage statistics are anonymous and match the database', as
   assert.equal(root.status, 302);
   assert.equal(root.headers.get('location'), '/api/docs');
 });
+
+test('TC-33 API responses carry security headers and do not reveal the framework', async () => {
+  const response = await fetch(`${api.baseUrl}/health`);
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get('x-powered-by'), null);
+  assert.equal(response.headers.get('x-content-type-options'), 'nosniff');
+  assert.equal(response.headers.get('x-frame-options'), 'DENY');
+  assert.equal(response.headers.get('referrer-policy'), 'no-referrer');
+  assert.equal(response.headers.get('cache-control'), 'no-store');
+});
