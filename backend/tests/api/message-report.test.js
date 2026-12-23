@@ -86,3 +86,10 @@ test('TC-43 deleting a message removes it and a second deletion returns 404', as
   assert.ok(history.data.messages.every((message) => message.id !== id));
 });
 
+test('TC-44 a user cannot report their own account', async () => {
+  const token = await api.login('hana@example.com');
+  const response = await api.request('POST', '/reports', { token, body: { reportedUserId: 7, reason: 'spam' } });
+  assert.equal(response.status, 400);
+  assert.equal(response.message, 'You cannot report yourself');
+});
+
