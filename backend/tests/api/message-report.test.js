@@ -102,3 +102,10 @@ test('TC-45 a second open report about the same user is rejected', async () => {
   assert.equal(duplicate.message, 'You already have an open report about this user');
 });
 
+test('TC-46 regular users cannot review or delete reports', async () => {
+  const token = await api.login('hana@example.com');
+  assert.equal((await api.request('GET', '/admin/reports', { token })).status, 403);
+  assert.equal((await api.request('PUT', '/admin/reports/1', { token, body: { status: 'resolved' } })).status, 403);
+  assert.equal((await api.request('DELETE', '/admin/reports/1', { token })).status, 403);
+});
+
