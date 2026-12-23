@@ -75,3 +75,14 @@ test('TC-42 polling after a message ID returns only newer messages', async () =>
   assert.ok(poll.data.messages.every((message) => message.id > first.data.message.id));
 });
 
+test('TC-43 deleting a message removes it and a second deletion returns 404', async () => {
+  const token = await api.login('hana@example.com');
+  const sent = await api.request('POST', '/connections/5/messages', { token, body: { content: 'Delete me' } });
+  assert.equal(sent.status, 201);
+  const id = sent.data.message.id;
+  assert.equal((await api.request('DELETE', `/messages/${id}`, { token })).status, 204);
+  assert.equal((await api.request('DELETE', `/messages/${id}`, { token })).status, 404);
+  const history = await api.request('GET', '/connections/5/messages', { token });
+  assert.ok(history.data.messages.every((message) => message.id !== id));
+});
+
