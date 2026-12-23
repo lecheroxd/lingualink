@@ -60,3 +60,12 @@ test('TC-52 message polling rejects malformed afterId values', async () => {
   assert.equal((await api.request('GET', '/connections/5/messages?afterId=0', { token })).status, 200);
 });
 
+test('TC-53 a declined connection cannot be used for chat', async () => {
+  const sofia = await api.login('sofia@example.com');
+  const john = await api.login('john@example.com');
+  for (const token of [sofia, john]) {
+    assert.equal((await api.request('GET', '/connections/6/messages', { token })).status, 403);
+    assert.equal((await api.request('POST', '/connections/6/messages', { token, body: { content: 'Hello' } })).status, 403);
+  }
+});
+
