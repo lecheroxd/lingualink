@@ -2,7 +2,7 @@
  * Test helpers: starts the API on a random port with a fresh in-memory database.
  */
 process.env.DB_FILE = ':memory:';
-process.env.JWT_SECRET = 'test-secret';
+process.env.JWT_SECRET = 'test-secret-only-for-the-automated-tests';
 
 const app = require('../../src/app');
 const { initDatabase } = require('../../src/db');

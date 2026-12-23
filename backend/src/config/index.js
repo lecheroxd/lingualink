@@ -6,11 +6,19 @@ require('dotenv').config({ path: path.resolve(__dirname, '../../.env'), quiet: t
 
 const isProduction = process.env.NODE_ENV === 'production';
 
+// A short secret can be guessed by brute force, which would let anyone forge login tokens
+const MIN_SECRET_LENGTH = 32;
+
 if (!process.env.JWT_SECRET) {
   if (isProduction) {
     throw new Error('JWT_SECRET must be set in production.');
   }
   console.warn('[config] JWT_SECRET is not set. Using an insecure development secret.');
+} else if (process.env.JWT_SECRET.length < MIN_SECRET_LENGTH) {
+  if (isProduction) {
+    throw new Error(`JWT_SECRET must be at least ${MIN_SECRET_LENGTH} characters long in production.`);
+  }
+  console.warn(`[config] JWT_SECRET is shorter than ${MIN_SECRET_LENGTH} characters. Use a longer one before deploying.`);
 }
 
 const dbFile = process.env.DB_FILE || 'data/lingualink.db';
