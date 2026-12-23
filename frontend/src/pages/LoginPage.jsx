@@ -37,7 +37,14 @@ export default function LoginPage() {
         <Alert type="warning" showIcon message="Your session has ended. Please log in again." style={{ marginBottom: 16 }} />
       )}
       {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 16 }} data-testid="login-error" />}
-      <Form layout="vertical" onFinish={handleSubmit} requiredMark={false} size="large">
+      <Form
+        layout="vertical"
+        onFinish={handleSubmit}
+        // The old error disappears as soon as the user starts correcting the form
+        onValuesChange={() => error && setError(null)}
+        requiredMark={false}
+        size="large"
+      >
         <Form.Item name="email" label="Email" rules={[{ required: true, type: 'email', message: 'Enter a valid email address' }]}>
           <Input prefix={<MailOutlined />} placeholder="you@example.com" autoComplete="email" autoFocus />
         </Form.Item>
