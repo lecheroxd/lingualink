@@ -31,3 +31,18 @@ test('UT-19 parsePagination boundaries: pageSize 0 / 1 / 50 / 51 and invalid pag
   assert.equal(parsePagination({ page: '-2' }).page, 1);
   assert.equal(parsePagination({ page: 'abc' }).page, 1);
 });
+
+test('UT-24 a token with the "none" algorithm or another secret is rejected', () => {
+  const jwt = require('jsonwebtoken');
+  const unsigned = jwt.sign({ sub: 1, role: 'admin', tv: 0 }, null, { algorithm: 'none' });
+  assert.equal(verifyToken(unsigned), null);
+  const otherSecret = jwt.sign({ sub: 1, role: 'admin', tv: 0 }, 'another-secret', { algorithm: 'HS256' });
+  assert.equal(verifyToken(otherSecret), null);
+});
+
+test('UT-25 an expired token is rejected', () => {
+  const jwt = require('jsonwebtoken');
+  const config = require('../../src/config');
+  const expired = jwt.sign({ sub: 7, role: 'user', tv: 0, exp: Math.floor(Date.now() / 1000) - 60 }, config.jwtSecret);
+  assert.equal(verifyToken(expired), null);
+});
