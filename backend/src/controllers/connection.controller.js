@@ -44,7 +44,12 @@ function remove(req, res) {
 // GET /api/connections/:id/messages?afterId=
 function listMessages(req, res) {
   const id = parseId(req.params.id);
-  const afterId = Number.parseInt(req.query.afterId, 10) || 0;
+  const rawAfterId = req.query.afterId;
+  if (rawAfterId !== undefined &&
+      (typeof rawAfterId !== 'string' || !/^\d+$/.test(rawAfterId) || !Number.isSafeInteger(Number(rawAfterId)))) {
+    throw badRequest('afterId must be a non-negative integer');
+  }
+  const afterId = rawAfterId === undefined ? 0 : Number(rawAfterId);
   ok(res, { messages: messageService.listMessages(req.user.id, id, afterId) });
 }
 

@@ -50,3 +50,13 @@ test('TC-51 a recipient cannot delete a message sent by their partner', async ()
   assert.ok(history.data.messages.some((item) => item.id === id));
 });
 
+test('TC-52 message polling rejects malformed afterId values', async () => {
+  const token = await api.login('hana@example.com');
+  for (const afterId of ['abc', '-1', '1.5', '5junk', '', '999999999999999999999', '1&afterId=2']) {
+    const response = await api.request('GET', `/connections/5/messages?afterId=${afterId}`, { token });
+    assert.equal(response.status, 400, `afterId=${afterId}`);
+    assert.equal(response.message, 'afterId must be a non-negative integer');
+  }
+  assert.equal((await api.request('GET', '/connections/5/messages?afterId=0', { token })).status, 200);
+});
+
