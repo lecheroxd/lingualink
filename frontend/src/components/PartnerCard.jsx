@@ -2,7 +2,7 @@
  * Card summarising a potential partner and why they match.
  */
 import { Link } from 'react-router-dom';
-import { Button, Card, Progress, Space, Tag, Typography } from 'antd';
+import { Button, Card, Progress, Space, Tag, Tooltip, Typography } from 'antd';
 import { EnvironmentOutlined } from '@ant-design/icons';
 import { MATCH_LABELS } from '../utils/format';
 import LanguageTags from './LanguageTags';
@@ -19,7 +19,16 @@ export default function PartnerCard({ partner, onConnectionChange }) {
           <Link to={`/users/${partner.id}`} className="partner-name">{partner.displayName}</Link>
           <div className="muted"><EnvironmentOutlined /> {partner.country || 'Unknown country'}</div>
         </div>
-        <Progress type="circle" percent={partner.match.score} size={48} format={(value) => `${value}`} />
+        {/* The circle only shows a number, so the tooltip says what it means */}
+        <Tooltip title={`Match score: ${partner.match.score}/100`}>
+          <Progress
+            type="circle"
+            percent={partner.match.score}
+            size={48}
+            format={(value) => `${value}`}
+            aria-label={`Match score ${partner.match.score} out of 100`}
+          />
+        </Tooltip>
       </div>
       <Tag color={label.color} style={{ marginBottom: 8 }}>{label.text}</Tag>
       <LanguageTags native={partner.native} learning={partner.learning} />
