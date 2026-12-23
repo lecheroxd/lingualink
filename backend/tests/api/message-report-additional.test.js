@@ -18,3 +18,15 @@ test('TC-48 message content is trimmed before it is stored', async () => {
   assert.equal(history.data.messages.find((item) => item.id === response.data.message.id).content, 'Hello Kenji!');
 });
 
+test('TC-49 edited content is trimmed and the edited flag is set', async () => {
+  const token = await api.login('hana@example.com');
+  const sent = await api.request('POST', '/connections/5/messages', { token, body: { content: 'Before edit' } });
+  assert.equal(sent.status, 201);
+  const response = await api.request('PUT', `/messages/${sent.data.message.id}`, {
+    token, body: { content: '  After edit  ' },
+  });
+  assert.equal(response.status, 200);
+  assert.equal(response.data.message.content, 'After edit');
+  assert.equal(response.data.message.isEdited, true);
+});
+
