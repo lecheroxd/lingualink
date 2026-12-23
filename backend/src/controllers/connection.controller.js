@@ -12,7 +12,9 @@ const { MESSAGE_MAX_LENGTH } = require('../models/message.model');
 // GET /api/connections?status=&direction=sent|received
 function list(req, res) {
   const { status, direction } = req.query;
-  if (status && !CONNECTION_STATUSES.includes(status)) throw badRequest('Unknown status filter');
+  if (status && !CONNECTION_STATUSES.includes(status)) {
+    throw badRequest(`status must be one of: ${CONNECTION_STATUSES.join(', ')}`);
+  }
   if (direction && !['sent', 'received'].includes(direction)) throw badRequest('direction must be sent or received');
   ok(res, { connections: connectionService.listConnections(req.user.id, { status, direction }) });
 }
