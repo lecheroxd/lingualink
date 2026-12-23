@@ -39,7 +39,7 @@ export default function LoginPage() {
       {error && <Alert type="error" showIcon message={error} style={{ marginBottom: 16 }} data-testid="login-error" />}
       <Form layout="vertical" onFinish={handleSubmit} requiredMark={false} size="large">
         <Form.Item name="email" label="Email" rules={[{ required: true, type: 'email', message: 'Enter a valid email address' }]}>
-          <Input prefix={<MailOutlined />} placeholder="you@example.com" autoComplete="email" />
+          <Input prefix={<MailOutlined />} placeholder="you@example.com" autoComplete="email" autoFocus />
         </Form.Item>
         <Form.Item name="password" label="Password" rules={[{ required: true, message: 'Enter your password' }]}>
           <Input.Password prefix={<LockOutlined />} placeholder="Your password" autoComplete="current-password" />
