@@ -13,8 +13,9 @@ const CODES = require('../utils/errorCodes');
  */
 function authenticate(req, res, next) {
   const header = req.headers.authorization || '';
-  const [scheme, token] = header.split(' ');
-  if (scheme !== 'Bearer' || !token) {
+  // The scheme name is case-insensitive in HTTP ("Bearer", "bearer"); extra spaces are ignored
+  const [scheme, token] = header.trim().split(/\s+/);
+  if (!scheme || scheme.toLowerCase() !== 'bearer' || !token) {
     return next(unauthorized());
   }
 
