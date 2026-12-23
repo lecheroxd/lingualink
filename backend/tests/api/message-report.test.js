@@ -43,3 +43,10 @@ test('TC-39 an outsider cannot send a message to an accepted connection', async 
   assert.ok(history.data.messages.every((message) => message.content !== 'Intrusion'));
 });
 
+test('TC-40 a pending connection has no readable chat history', async () => {
+  const sender = await api.login('liwei@example.com');
+  const receiver = await api.login('youssef@example.com');
+  assert.equal((await api.request('GET', '/connections/2/messages', { token: sender })).status, 403);
+  assert.equal((await api.request('GET', '/connections/2/messages', { token: receiver })).status, 403);
+});
+
