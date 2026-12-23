@@ -2,7 +2,7 @@
  * Public profile of another user, with match details and actions.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { useNavigate, useParams } from 'react-router-dom';
+import { useLocation, useNavigate, useParams } from 'react-router-dom';
 import { Button, Card, Col, Descriptions, Progress, Row, Skeleton, Space, Tag, Typography } from 'antd';
 import { ArrowLeftOutlined, FlagOutlined } from '@ant-design/icons';
 import { profileApi } from '../api/services';
@@ -17,6 +17,7 @@ import PageError from '../components/PageError';
 export default function UserProfilePage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const location = useLocation();
   const [profile, setProfile] = useState(null);
   const [error, setError] = useState(null);
   const [isReportOpen, setIsReportOpen] = useState(false);
@@ -26,6 +27,10 @@ export default function UserProfilePage() {
     profileApi.getUser(id).then(setProfile).catch((requestError) => setError(getErrorMessage(requestError)));
   }, [id]);
   useEffect(load, [load]);
+
+  // location.key is 'default' when this profile is the first page opened in the app
+  // (for example from a shared link): there is no page to go back to, so open Discover.
+  const goBack = () => (location.key === 'default' ? navigate('/discover') : navigate(-1));
 
   if (error) return <div className="page"><PageError message={error} onRetry={load} /></div>;
   if (!profile) return <div className="page"><Card><Skeleton avatar active paragraph={{ rows: 4 }} /></Card></div>;
@@ -37,7 +42,7 @@ export default function UserProfilePage() {
 
   return (
     <div className="page">
-      <Button type="link" icon={<ArrowLeftOutlined />} onClick={() => navigate(-1)} style={{ paddingLeft: 0 }}>Back</Button>
+      <Button type="link" icon={<ArrowLeftOutlined />} onClick={goBack} style={{ paddingLeft: 0 }}>Back</Button>
       <Row gutter={[16, 16]}>
         <Col xs={24} lg={16}>
           <Card>
