@@ -78,3 +78,21 @@ test('TC-54 reports cannot target a missing user or the administrator', async ()
   }
 });
 
+test('TC-55 report reason and details limits are enforced', async () => {
+  const token = await api.login('kenji@example.com');
+  const base = { reportedUserId: 4 };
+  const invalidReason = await api.request('POST', '/reports', { token, body: { ...base, reason: 'unknown' } });
+  assert.equal(invalidReason.status, 400);
+  assert.ok(invalidReason.data.reason);
+  const tooLong = await api.request('POST', '/reports', {
+    token, body: { ...base, reason: 'spam', details: 'd'.repeat(501) },
+  });
+  assert.equal(tooLong.status, 400);
+  assert.ok(tooLong.data.details);
+  const valid = await api.request('POST', '/reports', {
+    token, body: { ...base, reason: 'spam', details: 'd'.repeat(500) },
+  });
+  assert.equal(valid.status, 201);
+  assert.equal(valid.data.report.details.length, 500);
+});
+
