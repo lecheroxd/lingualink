@@ -96,3 +96,16 @@ test('TC-55 report reason and details limits are enforced', async () => {
   assert.equal(valid.data.report.details.length, 500);
 });
 
+test('TC-56 invalid administrator report updates preserve the report', async () => {
+  const admin = await api.login('admin@lingualink.com', 'Admin@123');
+  const reports = await api.request('GET', '/admin/reports', { token: admin });
+  const original = reports.data.reports.find((item) => item.id === 1);
+  assert.ok(original);
+  for (const body of [{}, { status: 'unknown' }, { adminNote: 'n'.repeat(501) }]) {
+    assert.equal((await api.request('PUT', '/admin/reports/1', { token: admin, body })).status, 400);
+  }
+  const after = await api.request('GET', '/admin/reports', { token: admin });
+  const unchanged = after.data.reports.find((item) => item.id === 1);
+  assert.equal(unchanged.status, original.status);
+  assert.equal(unchanged.adminNote, original.adminNote);
+});
