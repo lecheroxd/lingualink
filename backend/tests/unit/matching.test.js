@@ -72,3 +72,16 @@ test('UT-21 several shared languages are all listed but the score stays at 100',
   assert.deepEqual(result.canTeachYou, ['English', 'Spanish']);
   assert.deepEqual(result.wantsYourLanguage, ['Arabic', 'French']);
 });
+
+test('UT-22 sortMatches returns a new array and keeps the original order unchanged', () => {
+  const original = [
+    { id: 1, createdAt: '2026-01-01', match: { score: 40 } },
+    { id: 2, createdAt: '2026-01-01', match: { score: 100 } },
+  ];
+  const sorted = sortMatches(original);
+
+  assert.notEqual(sorted, original);
+  assert.deepEqual(original.map((item) => item.id), [1, 2]);
+  assert.deepEqual(sorted.map((item) => item.id), [2, 1]);
+  assert.deepEqual(sortMatches([]), []);
+});
