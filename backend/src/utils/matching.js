@@ -68,7 +68,16 @@ function computeMatch(me, candidate) {
   return { score, matchType, canTeachYou, wantsYourLanguage };
 }
 
-/** Sorts matches by score (highest first), then by most recent account. */
+/**
+ * Sorts matches by score (highest first), then by most recent account.
+ *
+ * - `[...matches]` makes a copy, so the array passed in is not changed.
+ * - `b.match.score - a.match.score` puts the higher score first.
+ * - When two scores are equal that difference is 0, so `||` uses the second
+ *   rule: dates are ISO strings ('2026-03-01...'), which sort like text, so
+ *   `localeCompare` with b before a puts the newest account first.
+ *   New members are shown first because they are often waiting for a partner.
+ */
 function sortMatches(matches) {
   return [...matches].sort(
     (a, b) => b.match.score - a.match.score || String(b.createdAt).localeCompare(String(a.createdAt))
