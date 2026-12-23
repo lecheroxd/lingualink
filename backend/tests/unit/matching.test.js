@@ -40,6 +40,18 @@ test('UT-04 users without any language overlap are not compatible', () => {
   assert.equal(result.matchType, null);
 });
 
+test('UT-20 a user without any language gets no match in either direction', () => {
+  const newUser = { native: [], learning: [] };
+  const emily = { native: [english], learning: [arabic] };
+
+  for (const result of [computeMatch(newUser, emily), computeMatch(emily, newUser)]) {
+    assert.equal(result.score, 0);
+    assert.equal(result.matchType, null);
+    assert.deepEqual(result.canTeachYou, []);
+    assert.deepEqual(result.wantsYourLanguage, []);
+  }
+});
+
 test('UT-05 sortMatches orders by score, then by newest account', () => {
   const sorted = sortMatches([
     { id: 1, createdAt: '2026-01-01', match: { score: 40 } },
