@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 460" role="img" aria-label="Two learners on opposite sides of the globe chatting in different languages">
+  <defs>
+    <linearGradient id="g-globe" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#818cf8"/><stop offset="1" stop-color="#38bdf8"/>
+    </linearGradient>
+    <linearGradient id="g-land" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#a7f3d0"/><stop offset="1" stop-color="#34d399"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#1e1b4b" flood-opacity="0.18"/>
+    </filter>
+  </defs>
+  <!-- soft background blobs -->
+  <circle cx="110" cy="110" r="70" fill="#e0e7ff"/>
+  <circle cx="470" cy="360" r="80" fill="#e0f2fe"/>
+  <circle cx="480" cy="80" r="18" fill="#fde68a"/>
+  <circle cx="70" cy="380" r="12" fill="#fbcfe8"/>
+  <!-- orbit -->
+  <ellipse cx="280" cy="235" rx="230" ry="80" fill="none" stroke="#c7d2fe" stroke-width="2" stroke-dasharray="6 8"/>
+  <!-- globe -->
+  <g filter="url(#shadow)">
+    <circle cx="280" cy="230" r="128" fill="url(#g-globe)"/>
+    <path d="M200 160c20-18 52-22 70-8 14 10 6 30-12 34-16 4-20 18-10 30 12 14-4 34-24 30-22-4-40-26-44-48-2-14 6-28 20-38z" fill="url(#g-land)"/>
+    <path d="M312 140c22-6 48 4 60 22 10 16 4 34-14 38-14 3-18 16-10 28 10 16 0 38-22 42-18 3-30-12-28-30 2-14-10-22-18-32-12-16 4-60 32-68z" fill="url(#g-land)"/>
+    <path d="M250 300c14-8 34-6 42 6 6 10-2 22-16 24-16 2-34-4-34-14 0-6 2-12 8-16z" fill="url(#g-land)"/>
+    <g fill="none" stroke="#ffffff" stroke-opacity="0.35" stroke-width="2">
+      <ellipse cx="280" cy="230" rx="128" ry="44"/>
+      <ellipse cx="280" cy="230" rx="56" ry="128"/>
+      <line x1="152" y1="230" x2="408" y2="230"/>
+      <line x1="280" y1="102" x2="280" y2="358"/>
+    </g>
+  </g>
+  <!-- learner left -->
+  <g filter="url(#shadow)">
+    <rect x="22" y="200" width="150" height="190" rx="22" fill="#ffffff"/>
+    <circle cx="97" cy="262" r="34" fill="#fde7d4"/>
+    <path d="M63 258c0-24 16-40 36-40s34 14 34 36c-10-12-30-16-48-12-10 2-16 8-22 16z" fill="#3f2a1d"/>
+    <circle cx="86" cy="264" r="3.5" fill="#1f2937"/><circle cx="108" cy="264" r="3.5" fill="#1f2937"/>
+    <path d="M88 278c6 6 14 6 20 0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <path d="M52 360c4-30 22-48 45-48s41 18 45 48z" fill="#4f46e5"/>
+    <rect x="44" y="370" width="106" height="8" rx="4" fill="#eef2ff"/>
+  </g>
+  <!-- learner right -->
+  <g filter="url(#shadow)">
+    <rect x="388" y="120" width="150" height="190" rx="22" fill="#ffffff"/>
+    <circle cx="463" cy="182" r="34" fill="#f2c9a0"/>
+    <path d="M427 180c2-26 18-40 38-40 22 0 36 16 34 40-4-10-14-18-26-20-16 6-30 10-46 20z" fill="#111827"/>
+    <circle cx="452" cy="186" r="3.5" fill="#1f2937"/><circle cx="474" cy="186" r="3.5" fill="#1f2937"/>
+    <path d="M454 200c6 6 14 6 20 0" fill="none" stroke="#1f2937" stroke-width="3" stroke-linecap="round"/>
+    <path d="M418 280c4-30 22-48 45-48s41 18 45 48z" fill="#0ea5e9"/>
+    <rect x="410" y="290" width="106" height="8" rx="4" fill="#e0f2fe"/>
+  </g>
+  <!-- chat bubbles -->
+  <g filter="url(#shadow)" font-family="'Segoe UI', system-ui, sans-serif" font-weight="700">
+    <path d="M150 120h120a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16h-92l-18 16v-16h-10a16 16 0 0 1-16-16v-28a16 16 0 0 1 16-16z" fill="#4f46e5"/>
+    <text x="210" y="157" text-anchor="middle" font-size="20" fill="#ffffff">Hello!</text>
+    <path d="M300 330h120a16 16 0 0 1 16 16v28a16 16 0 0 1-16 16h-10v16l-18-16h-92a16 16 0 0 1-16-16v-28a16 16 0 0 1 16-16z" fill="#ffffff"/>
+    <text x="360" y="367" text-anchor="middle" font-size="20" fill="#0ea5e9">مرحبا</text>
+    <rect x="236" y="40" width="96" height="40" rx="20" fill="#ffffff"/>
+    <text x="284" y="66" text-anchor="middle" font-size="17" fill="#4338ca">Bonjour</text>
+    <rect x="404" y="20" width="62" height="36" rx="18" fill="#fef3c7"/>
+    <text x="435" y="44" text-anchor="middle" font-size="16" fill="#92400e">你好</text>
+    <rect x="186" y="398" width="84" height="36" rx="18" fill="#dcfce7"/>
+    <text x="228" y="422" text-anchor="middle" font-size="16" fill="#166534">¡Hola!</text>
+  </g>
+</svg>

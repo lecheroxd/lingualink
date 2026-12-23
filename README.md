@@ -1,0 +1,199 @@
+# LinguaLink - Language Exchange Matching App
+
+**Software Project Training · Topic T-04** · Full-stack web application (React 18 + Express + SQLite)
+
+LinguaLink helps students find language exchange partners. Each learner lists the languages they speak natively and
+the languages they are learning (with a CEFR level). The application ranks compatible partners. For example, an Arabic speaker
+learning English is matched with an English speaker learning Arabic. Learners connect through partner requests and chat
+privately. Administrators manage users, the language catalogue and user reports.
+
+## Team
+
+| Member | Student ID | Part | Contribution |
+|---|---|---|---|
+| LABBANE ABDELLAH (leader) | 202353080109 | Requirements, authentication & administration | 25 % |
+| FAHD KHALLOUKI | 202353080080 | System design, database & profile module | 25 % |
+| AIT ABBOU YASSMINA | 202353080007 | UI/UX design, matching & connections module | 25 % |
+| AMINE AZENKOUK | 202353080076 | Messaging, reports & quality assurance | 25 % |
+
+## Features
+
+**Learner (role `user`)**
+- Register with a native language, a target language and a CEFR level; log in and log out (JWT, revoked on logout)
+- Dashboard: number of partners, requests to answer, requests sent, unread messages, best new suggestions
+- Find partners: compatibility score (0-100), keyword search, filters (native language, country, perfect exchanges only), pagination
+- Public profiles with the languages each person can teach the other
+- Partner requests: send with an introduction, accept, decline, cancel, remove a partner
+- Private messages between accepted partners (refreshed every 4 seconds), edit and delete own messages, unread counters
+- My profile: edit details, add / change / remove languages, change password, delete account
+- Report a user to the administrators
+
+**Administrator (role `admin`)**
+- Overview with statistics and a chart of native speakers and learners per language
+- User management: search, filter by role and status, block / unblock, change role, delete
+- Language catalogue: add, rename, delete (refused while a profile uses the language)
+- Reports: resolve or dismiss with a note, reopen, block the reported user, delete
+
+**Technical**
+- Separate frontend and backend communicating through a REST API (36 endpoints, JSON)
+- bcrypt password hashing, JWT authentication, role-based access control on the server
+- SQLite database in Third Normal Form: 6 tables, enforced foreign keys, UNIQUE and CHECK constraints
+- Input validation, correct HTTP status codes (400/401/403/404/409/500), loading and error states in the UI
+- Responsive layout (desktop from 1280 px and mobile)
+- Layered backend: routes -> controllers -> services -> mappers (SQL) -> database, with a unified response body `{ code, message, data }` and a global error handler
+- Interactive API documentation (Swagger UI) at http://localhost:5000/api/docs
+- Public homepage for visitors: illustrations, how it works, live anonymous counters and the most practised languages (`GET /api/public/stats`)
+- Live updates while logged in: unread-message and request badges in the menu, notifications and the unread count in the tab title (refreshed every 15 s)
+- Dashboard greeting by time of day, "hello" in the languages you learn and an exchange tip of the day
+- 51 automated backend tests (32 API functional + 19 unit, including boundary-value cases) and 25 browser UI tests
+
+## Prerequisites
+
+- **Node.js 18 or newer** (tested with Node.js 20.20) and npm
+- A modern browser (Chrome, Edge or Firefox)
+- No database server is needed: SQLite is embedded through `better-sqlite3`, which installs a prebuilt binary
+- Optional: Google Chrome for the UI tests, Postman for manual API testing
+
+## Setup and run
+
+```bash
+# 1. Backend (REST API on http://localhost:5000)
+cd backend
+npm install
+cp .env.example .env        # Windows: copy .env.example .env  -> then set a long random JWT_SECRET
+npm run db:init             # creates database/tables and loads the demo data (also done automatically on first start)
+npm start                   # or: npm run dev (restarts on file changes)
+
+# 2. Frontend (React app on http://localhost:5173) - in a second terminal
+cd frontend
+npm install
+npm run dev
+```
+
+Open **http://localhost:5173**. The Vite dev server forwards every `/api` request to the backend on port 5000.
+
+To reset the demo data at any time: `cd backend && npm run db:init` (use `npm run db:init -- --no-seed` for empty tables).
+
+### Configuration (`backend/.env`)
+
+| Variable | Default | Meaning |
+|---|---|---|
+| `PORT` | 5000 | API port |
+| `JWT_SECRET` | (required in production) | Secret used to sign tokens. Never commit it. |
+| `JWT_EXPIRES_IN` | 2h | Token lifetime |
+| `DB_FILE` | data/lingualink.db | SQLite file, relative to `backend/` |
+| `CORS_ORIGIN` | http://localhost:5173 | Allowed frontend origin |
+
+## Default accounts
+
+| Role | Email | Password |
+|---|---|---|
+| **Administrator** | **admin@lingualink.com** | **Admin@123** |
+| Learner (Arabic -> English) | youssef@example.com | Password@123 |
+| Learner (English -> Arabic) | emily@example.com | Password@123 |
+| Learner (Chinese -> English, Arabic) | liwei@example.com | Password@123 |
+| Blocked learner (for testing) | daniel@example.com | Password@123 |
+
+All demo learners use the password `Password@123` (see `database/seed.sql`). Change these passwords before any public deployment.
+
+## Tests
+
+```bash
+cd backend
+npm test                 # 50 tests: API functional (TC-01..TC-31) + unit (UT-01..UT-19)
+
+# Browser UI tests (backend and frontend must be running; uses the installed Google Chrome)
+cd e2e
+npm install
+npm test                 # 25 tests (UI-01..UI-25); resets the demo data; screenshots in docs/screenshots/
+```
+
+A Postman collection with every endpoint is in `docs/LinguaLink.postman_collection.json`. Run **Auth > Login** first;
+it stores the token in the `token` collection variable. With the backend running, Swagger UI at
+http://localhost:5000/api/docs shows the same endpoints (OpenAPI file: `backend/openapi.json`); use **Authorize** to paste a token.
+
+## Project structure
+
+```
+LinguaLink/
+├── backend/            Express REST API: src/{routes,controllers,services,mappers,models,middleware,config,db,utils},
+│                       tests/, openapi.json, .env.example
+├── frontend/           React 18 + Vite + Ant Design single-page application
+├── database/
+│   ├── schema.sql      CREATE TABLE statements (6 tables, 3NF)
+│   └── seed.sql        demo data
+├── e2e/                browser UI tests (Playwright-core + Chrome)
+└── docs/               D-1 SRS, D-2 Design report, D-3 Test report, D-4 slides,
+                        diagrams, wireframes, screenshots, Postman collection
+```
+
+## REST API
+
+Base URL `http://localhost:5000/api`. Protected endpoints need `Authorization: Bearer <token>`.
+Every JSON response has the form `{ "code": 0, "message": "ok", "data": { ... } }`. Errors use the same body with a
+business code that starts with the HTTP status, e.g. `{ "code": 40401, "message": "User not found", "data": null }`
+(40001 validation - `data` lists the fields, 40101 no token, 40102 invalid token, 40103 wrong password, 40301 forbidden,
+40302 blocked, 40901 conflict, 50001 server error). DELETE requests answer 204 without a body.
+Parameters and responses are documented in D-2, section 6.
+
+| # | Method | Path | Access | Description |
+|---|---|---|---|---|
+| 1 | `POST` | `/api/auth/register` | Public | Create a learner account |
+| 2 | `POST` | `/api/auth/login` | Public | Log in, receive a JWT |
+| 3 | `POST` | `/api/auth/logout` | User, Admin | Revoke all tokens of the user |
+| 4 | `GET` | `/api/auth/me` | User, Admin | Current user with languages |
+| 5 | `PUT` | `/api/users/me` | User, Admin | Update own profile |
+| 6 | `PUT` | `/api/users/me/password` | User, Admin | Change password |
+| 7 | `DELETE` | `/api/users/me` | User | Delete own account |
+| 8 | `GET` | `/api/users/:id` | User, Admin | Public profile with match details |
+| 9 | `GET` | `/api/users/me/languages` | User | List own languages |
+| 10 | `POST` | `/api/users/me/languages` | User | Add a language |
+| 11 | `PUT` | `/api/users/me/languages/:id` | User | Change type or level |
+| 12 | `DELETE` | `/api/users/me/languages/:id` | User | Remove a language |
+| 13 | `GET` | `/api/languages` | Public | Language catalogue (with usage count) |
+| 14 | `POST` | `/api/languages` | Admin | Add a language to the catalogue |
+| 15 | `PUT` | `/api/languages/:id` | Admin | Rename a language |
+| 16 | `DELETE` | `/api/languages/:id` | Admin | Delete an unused language |
+| 17 | `GET` | `/api/partners` | User | Search compatible partners |
+| 18 | `GET` | `/api/dashboard` | User | Dashboard numbers and suggestions |
+| 19 | `GET` | `/api/connections` | User | List requests and partners |
+| 20 | `POST` | `/api/connections` | User | Send a partner request |
+| 21 | `PUT` | `/api/connections/:id` | User (receiver) | Answer a request |
+| 22 | `DELETE` | `/api/connections/:id` | User (member) | Cancel request / remove partner |
+| 23 | `GET` | `/api/connections/:id/messages` | User (member) | Conversation (marks received as read) |
+| 24 | `POST` | `/api/connections/:id/messages` | User (member) | Send a message |
+| 25 | `PUT` | `/api/messages/:id` | User (sender) | Edit own message |
+| 26 | `DELETE` | `/api/messages/:id` | User (sender) | Delete own message |
+| 27 | `POST` | `/api/reports` | User | Report a user |
+| 28 | `GET` | `/api/admin/reports` | Admin | List reports |
+| 29 | `PUT` | `/api/admin/reports/:id` | Admin | Resolve / dismiss / reopen |
+| 30 | `DELETE` | `/api/admin/reports/:id` | Admin | Delete a report |
+| 31 | `GET` | `/api/admin/stats` | Admin | Platform statistics |
+| 32 | `GET` | `/api/admin/users` | Admin | Search users |
+| 33 | `PUT` | `/api/admin/users/:id` | Admin | Block, unblock, change role |
+| 34 | `DELETE` | `/api/admin/users/:id` | Admin | Delete a user |
+| 35 | `GET` | `/api/public/stats` | Public | Anonymous counters and most used languages for the homepage |
+| 36 | `GET` | `/api/health` | Public | Health check |
+
+## Deliverables
+
+| ID | Deliverable | File |
+|---|---|---|
+| D-1 | Software Requirements Specification | `docs/D-1_SRS_LinguaLink.docx` / `.pdf` |
+| D-2 | System Design & Develop Report | `docs/D-2_Design_and_Development_Report_LinguaLink.docx` / `.pdf` |
+| D-3 | Test Report | `docs/D-3_Test_Report_LinguaLink.docx` / `.pdf` |
+| D-4 | Presentation slides | `docs/D-4_Presentation_LinguaLink.pptx` |
+| D-5 | README + full source code | this file, `frontend/`, `backend/`, `database/schema.sql` |
+
+## Known limitations
+
+- Chat messages are refreshed by polling every 4 seconds (no WebSocket).
+- No profile pictures, no email verification or password reset by email.
+- The application is run locally; it is not deployed to a cloud server.
+
+## Credits (open-source libraries)
+
+Frontend: React, React DOM, React Router, Ant Design, @ant-design/icons, Axios, Day.js, Vite, @vitejs/plugin-react.
+Backend: Express, cors, dotenv, jsonwebtoken, bcryptjs, better-sqlite3, swagger-ui-express (Swagger UI). Tests: Node.js test runner, playwright-core.
+All are used through npm under their own open-source licences (MIT, Apache-2.0 or similar). No source code was copied
+from other projects.

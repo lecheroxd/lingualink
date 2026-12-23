@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-label="Chat window with messages in two languages">
+  <rect x="10" y="10" width="180" height="130" rx="18" fill="#fdf4ff"/>
+  <rect x="34" y="22" width="132" height="106" rx="14" fill="#ffffff"/>
+  <path d="M46 40h66a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8H58l-8 7v-7h-4a8 8 0 0 1-8-8v-8a8 8 0 0 1 8-8z" fill="#f1f5f9"/>
+  <text x="80" y="56" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#334155">Bonjour !</text>
+  <path d="M88 74h66a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8h-4v7l-8-7H88a8 8 0 0 1-8-8v-8a8 8 0 0 1 8-8z" fill="#4f46e5"/>
+  <text x="121" y="90" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="11" font-weight="700" fill="#ffffff">Hi! Ça va ?</text>
+  <circle cx="56" cy="114" r="3" fill="#a5b4fc"/><circle cx="66" cy="114" r="3" fill="#818cf8"/><circle cx="76" cy="114" r="3" fill="#6366f1"/>
+</svg>

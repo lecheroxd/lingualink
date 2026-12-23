@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="950" viewBox="0 0 1200 950"><rect width="100%" height="100%" fill="#ffffff"/><text x="600.0" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" fill="#1e1b4b" style="">LinguaLink - Use Case Diagram</text>
+<rect x="250" y="55" width="750" height="870" rx="14" fill="#fbfbff" stroke="#4338ca" stroke-width="2"/>
+<text x="625" y="82" font-family="Segoe UI, Arial, sans-serif" font-size="16" text-anchor="middle" font-weight="bold" fill="#4338ca" style="">LinguaLink System</text>
+<ellipse cx="390" cy="130" rx="112" ry="28" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="390" y="134.55" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Register account</text>
+<ellipse cx="390" cy="205" rx="112" ry="28" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="390" y="209.55" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Log in</text>
+<ellipse cx="390" cy="280" rx="112" ry="28" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="390" y="284.55" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Log out</text>
+<ellipse cx="390" cy="370" rx="112" ry="32" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="390" y="366.1" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Manage profile</text>
+<text x="390" y="383.65000000000003" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">&amp; languages</text>
+<ellipse cx="390" cy="450" rx="112" ry="28" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="390" y="454.55" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Discover partners</text>
+<ellipse cx="390" cy="530" rx="112" ry="28" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="390" y="534.55" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">View partner profile</text>
+<ellipse cx="390" cy="610" rx="112" ry="28" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="390" y="614.55" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Send partner request</text>
+<ellipse cx="390" cy="690" rx="112" ry="32" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="390" y="686.0999999999999" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Accept / decline</text>
+<text x="390" y="703.6499999999999" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">request</text>
+<ellipse cx="390" cy="770" rx="112" ry="28" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="390" y="774.55" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Exchange messages</text>
+<ellipse cx="390" cy="860" rx="112" ry="28" fill="#eef2ff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="390" y="864.55" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Report a user</text>
+<ellipse cx="640" cy="400" rx="100" ry="32" fill="#ecfeff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="640" y="396.1" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Search &amp; filter</text>
+<text x="640" y="413.65000000000003" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">partners</text>
+<ellipse cx="640" cy="500" rx="100" ry="32" fill="#ecfeff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="640" y="496.1" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Calculate match</text>
+<text x="640" y="513.65" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">score</text>
+<ellipse cx="640" cy="790" rx="100" ry="32" fill="#ecfeff" stroke="#4338ca" stroke-width="1.5"/>
+<text x="640" y="786.0999999999999" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Edit / delete</text>
+<text x="640" y="803.6499999999999" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">own message</text>
+<ellipse cx="875" cy="430" rx="112" ry="32" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="875" y="426.1" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">View platform</text>
+<text x="875" y="443.65000000000003" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">statistics</text>
+<ellipse cx="875" cy="520" rx="112" ry="32" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="875" y="516.1" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Manage users</text>
+<text x="875" y="533.65" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">(block, role, delete)</text>
+<ellipse cx="875" cy="610" rx="112" ry="32" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="875" y="606.0999999999999" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Manage language</text>
+<text x="875" y="623.6499999999999" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">catalogue</text>
+<ellipse cx="875" cy="700" rx="112" ry="28" fill="#fef3c7" stroke="#b45309" stroke-width="1.5"/>
+<text x="875" y="704.55" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Review reports</text>
+<circle cx="110" cy="95" r="12" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="110" y1="107" x2="110" y2="143" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="88" y1="121" x2="132" y2="121" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="110" y1="143" x2="92" y2="169" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="110" y1="143" x2="128" y2="169" stroke="#1f2937" stroke-width="1.4"/>
+<text x="110" y="189" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827" style="">Visitor</text>
+<circle cx="110" cy="470" r="12" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="110" y1="482" x2="110" y2="518" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="88" y1="496" x2="132" y2="496" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="110" y1="518" x2="92" y2="544" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="110" y1="518" x2="128" y2="544" stroke="#1f2937" stroke-width="1.4"/>
+<text x="110" y="564" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827" style="">Learner</text>
+<circle cx="1100" cy="470" r="12" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="1100" y1="482" x2="1100" y2="518" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="1078" y1="496" x2="1122" y2="496" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="1100" y1="518" x2="1082" y2="544" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="1100" y1="518" x2="1118" y2="544" stroke="#1f2937" stroke-width="1.4"/>
+<text x="1100" y="564" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827" style="">Administrator</text>
+<polyline points="135,125 278,130" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polyline points="135,500 282,205" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="135,500 282,280" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="135,500 282,370" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="135,500 282,450" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="135,500 282,530" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="135,500 282,610" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="135,500 282,690" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="135,500 282,770" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="135,500 282,860" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="1075,500 985,430" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="1075,500 985,520" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="1075,500 985,610" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="1075,500 985,700" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="1075,490 1040,205 502,205" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="1075,490 1040,280 502,280" fill="none" stroke="#475569" stroke-width="1.4"/>
+<polyline points="540,400 496,440" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="500.1105615526944,429.7968983283753 496,440 506.5475301373937,436.8775637715446" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="482.4" y="393.0" width="75.2" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="520" y="405.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">&lt;&lt;extend&gt;&gt;</text>
+<polyline points="492,462 540,500" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="529.2642620368445,497.6033501744184 540,500 535.2039185666928,490.1006261367152" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="474.04" y="480.0" width="81.92" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="515" y="492.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">&lt;&lt;include&gt;&gt;</text>
+<polyline points="540,790 498,776" fill="none" stroke="#334155" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="508.9096603651891,774.5931202196981 498,776 505.88360042397017,783.6713000433549" fill="none" stroke="#334155" stroke-width="1.5"/>
+<rect x="482.4" y="788.0" width="75.2" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="520" y="800.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">&lt;&lt;extend&gt;&gt;</text>
+<polygon points="1010,70 1173,70 1185,82 1185,190 1010,190" fill="#fefce8" stroke="#a16207" stroke-width="1.4"/>
+<text x="1018" y="88.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">Every Learner and</text>
+<text x="1018" y="104.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">Administrator use case</text>
+<text x="1018" y="120.4" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">&lt;&lt;include&gt;&gt; Log in:</text>
+<text x="1018" y="136.60000000000002" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">a valid JWT is</text>
+<text x="1018" y="152.8" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">required.</text>
+<polygon points="1010,790 1173,790 1185,802 1185,890 1010,890" fill="#fefce8" stroke="#a16207" stroke-width="1.4"/>
+<text x="1018" y="808.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">Visitor = person</text>
+<text x="1018" y="824.2" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">without an account.</text>
+<text x="1018" y="840.4" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">After registering, the</text>
+<text x="1018" y="856.6" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">Visitor is a Learner.</text></svg>

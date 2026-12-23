@@ -1,0 +1,102 @@
+-- =====================================================================
+-- LinguaLink - demo data
+-- Run after schema.sql (the backend script "npm run db:init" runs both).
+--
+-- Default administrator : admin@lingualink.com / Admin@123
+-- Every demo user       : <email below>       / Password@123
+-- Passwords are stored only as bcrypt hashes (cost factor 10).
+-- =====================================================================
+
+PRAGMA foreign_keys = ON;
+
+INSERT INTO languages (id, code, name) VALUES
+    (1, 'en', 'English'),
+    (2, 'ar', 'Arabic'),
+    (3, 'fr', 'French'),
+    (4, 'es', 'Spanish'),
+    (5, 'zh', 'Chinese (Mandarin)'),
+    (6, 'de', 'German'),
+    (7, 'ja', 'Japanese'),
+    (8, 'ko', 'Korean'),
+    (9, 'ru', 'Russian'),
+    (10, 'pt', 'Portuguese'),
+    (11, 'it', 'Italian'),
+    (12, 'tr', 'Turkish');
+
+-- Hash of "Admin@123"
+INSERT INTO users (id, email, password_hash, display_name, role, status, country, bio) VALUES
+    (1, 'admin@lingualink.com', '$2a$10$oNR.Ckh5NfnGdyZDlizJE.vgUVkijKCYnLSAPZQEjTd7a0cklX5OC',
+     'Platform Admin', 'admin', 'active', 'Morocco', 'Administrator account of the LinguaLink platform.');
+
+-- Hash of "Password@123"
+INSERT INTO users (id, email, password_hash, display_name, role, status, country, bio) VALUES
+    (2,  'youssef@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'Youssef El Amrani', 'user', 'active', 'Morocco',
+     'Computer science student from Casablanca. I want to improve my spoken English for my studies.'),
+    (3,  'emily@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'Emily Carter', 'user', 'active', 'United Kingdom',
+     'History student. I am learning Arabic and I would love to practise with native speakers.'),
+    (4,  'liwei@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'Li Wei', 'user', 'active', 'China',
+     'Engineering student. Happy to help with Mandarin in exchange for English or Arabic practice.'),
+    (5,  'sofia@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'Sofia Martinez', 'user', 'active', 'Spain',
+     'I love travelling and cooking. Looking for English and French partners.'),
+    (6,  'lucas@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'Lucas Dubois', 'user', 'active', 'France',
+     'Business student from Lyon, preparing an exchange semester in Madrid.'),
+    (7,  'hana@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'Hana Kim', 'user', 'active', 'South Korea',
+     'Design student. I can help with Korean and I am learning English and Japanese.'),
+    (8,  'john@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'John Miller', 'user', 'active', 'United States',
+     'Software developer learning Spanish and a little Korean.'),
+    (9,  'fatima@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'Fatima Zahra', 'user', 'active', 'Morocco',
+     'Medical student from Rabat. I speak Arabic and French and I am working on my English.'),
+    (10, 'kenji@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'Kenji Sato', 'user', 'active', 'Japan',
+     'Exchange student who enjoys films and music. Learning English and Korean.'),
+    (11, 'anna@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'Anna Schmidt', 'user', 'active', 'Germany',
+     'Master student in linguistics. Interested in Arabic and advanced English conversation.'),
+    (12, 'daniel@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+     'Daniel Brown', 'user', 'blocked', 'Canada',
+     'Account blocked by an administrator after several reports.');
+
+-- Language profiles (type native -> level NATIVE, type learning -> CEFR level)
+INSERT INTO user_languages (user_id, language_id, type, level) VALUES
+    (2, 2, 'native', 'NATIVE'),   (2, 1, 'learning', 'B1'), (2, 5, 'learning', 'A2'),
+    (3, 1, 'native', 'NATIVE'),   (3, 2, 'learning', 'A2'),
+    (4, 5, 'native', 'NATIVE'),   (4, 1, 'learning', 'B2'), (4, 2, 'learning', 'A1'),
+    (5, 4, 'native', 'NATIVE'),   (5, 1, 'learning', 'B1'), (5, 3, 'learning', 'A2'),
+    (6, 3, 'native', 'NATIVE'),   (6, 4, 'learning', 'B1'), (6, 5, 'learning', 'A1'),
+    (7, 8, 'native', 'NATIVE'),   (7, 1, 'learning', 'B2'), (7, 7, 'learning', 'A2'),
+    (8, 1, 'native', 'NATIVE'),   (8, 4, 'learning', 'A2'), (8, 8, 'learning', 'A1'),
+    (9, 2, 'native', 'NATIVE'),   (9, 3, 'native', 'NATIVE'), (9, 1, 'learning', 'A2'),
+    (10, 7, 'native', 'NATIVE'),  (10, 1, 'learning', 'B1'), (10, 8, 'learning', 'A1'),
+    (11, 6, 'native', 'NATIVE'),  (11, 1, 'learning', 'C1'), (11, 2, 'learning', 'A1'),
+    (12, 1, 'native', 'NATIVE'),  (12, 2, 'learning', 'A1');
+
+INSERT INTO connections (id, requester_id, receiver_id, status, intro_message, created_at, updated_at) VALUES
+    (1, 3, 2, 'accepted', 'Hi Youssef! I am learning Arabic. Shall we practise together?', '2026-12-01 09:15:00', '2026-12-01 10:02:00'),
+    (2, 4, 2, 'pending',  'Hello! I can help you with Mandarin if you help me with Arabic.', '2026-12-10 14:20:00', '2026-12-10 14:20:00'),
+    (3, 9, 3, 'pending',  'Hi Emily, I would like to practise English with you.', '2026-12-11 08:00:00', '2026-12-11 08:00:00'),
+    (4, 6, 5, 'accepted', 'Hola Sofia! Spanish for French?', '2026-12-05 18:30:00', '2026-12-05 19:00:00'),
+    (5, 7, 10, 'accepted', 'Hi Kenji, Korean and Japanese exchange?', '2026-12-06 11:00:00', '2026-12-06 12:45:00'),
+    (6, 8, 5, 'declined', 'Hi, can we practise Spanish?', '2026-12-07 16:00:00', '2026-12-08 09:00:00');
+
+INSERT INTO messages (connection_id, sender_id, content, created_at, read_at) VALUES
+    (1, 3, 'Marhaba Youssef! Thank you for accepting my request.', '2026-12-01 10:05:00', '2026-12-01 10:06:00'),
+    (1, 2, 'Marhaba Emily! You are welcome. How long have you been learning Arabic?', '2026-12-01 10:07:00', '2026-12-01 10:09:00'),
+    (1, 3, 'About one year. I can read, but speaking is still difficult for me.', '2026-12-01 10:10:00', '2026-12-01 10:12:00'),
+    (1, 2, 'No problem. We can do 30 minutes in Arabic and 30 minutes in English every Saturday.', '2026-12-01 10:14:00', '2026-12-01 10:20:00'),
+    (1, 3, 'Perfect! See you on Saturday.', '2026-12-01 10:21:00', NULL),
+    (4, 6, 'Salut Sofia, merci! On commence quand ?', '2026-12-05 19:05:00', '2026-12-05 19:10:00'),
+    (4, 5, 'Hola Lucas, ¿qué tal el domingo?', '2026-12-05 19:12:00', NULL),
+    (5, 10, 'Konnichiwa Hana! Nice to meet you.', '2026-12-06 13:00:00', '2026-12-06 13:30:00');
+
+INSERT INTO reports (reporter_id, reported_user_id, reason, details, status, created_at) VALUES
+    (3, 12, 'spam', 'This user sent me the same advertising link several times.', 'open', '2026-12-12 10:00:00'),
+    (9, 12, 'harassment', 'Rude messages after I declined the request.', 'open', '2026-12-13 15:30:00'),
+    (5, 8, 'other', 'Test report, the issue was a misunderstanding.', 'dismissed', '2026-12-09 12:00:00');

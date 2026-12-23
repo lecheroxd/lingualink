@@ -1,0 +1,9 @@
+# dependencies and build output
+node_modules/
+frontend/dist/
+# secrets and local database (never commit)
+backend/.env
+backend/data/
+*.db
+*.db-shm
+*.db-wal

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-label="Profile card with native and learning languages">
+  <rect x="10" y="10" width="180" height="130" rx="18" fill="#eef2ff"/>
+  <rect x="30" y="26" width="140" height="98" rx="14" fill="#ffffff"/>
+  <circle cx="62" cy="58" r="18" fill="#c7d2fe"/>
+  <circle cx="62" cy="53" r="7" fill="#4f46e5"/>
+  <path d="M50 70c3-8 8-11 12-11s9 3 12 11z" fill="#4f46e5"/>
+  <rect x="90" y="46" width="62" height="9" rx="4.5" fill="#1f2937" opacity="0.8"/>
+  <rect x="90" y="62" width="44" height="7" rx="3.5" fill="#9ca3af"/>
+  <rect x="44" y="90" width="50" height="20" rx="10" fill="#dcfce7"/>
+  <text x="69" y="104" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#166534">Native</text>
+  <rect x="102" y="90" width="56" height="20" rx="10" fill="#e0f2fe"/>
+  <text x="130" y="104" text-anchor="middle" font-family="'Segoe UI', sans-serif" font-size="10" font-weight="700" fill="#075985">Learning</text>
+</svg>

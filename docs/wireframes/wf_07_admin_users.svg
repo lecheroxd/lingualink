@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="660" viewBox="0 0 1000 660"><rect width="100%" height="100%" fill="#ffffff"/><rect x="10" y="10" width="980" height="640" rx="10" fill="#ffffff" stroke="#6b7280" stroke-width="2"/>
+<rect x="10" y="10" width="980" height="34" rx="10" fill="#e5e7eb" stroke="#6b7280" stroke-width="2"/>
+<circle cx="32" cy="27" r="5" fill="#d1d5db" stroke="#9ca3af" stroke-width="1.5"/>
+<circle cx="50" cy="27" r="5" fill="#d1d5db" stroke="#9ca3af" stroke-width="1.5"/>
+<circle cx="68" cy="27" r="5" fill="#d1d5db" stroke="#9ca3af" stroke-width="1.5"/>
+<rect x="110" y="18" width="520" height="18" rx="9" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="122" y="31" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#6b7280" style="">/admin/users</text>
+<text x="975" y="31" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="bold" fill="#374151" style="">Wireframe - Admin - user management</text>
+<rect x="10" y="44" width="170" height="606" rx="0" fill="#f3f4f6" stroke="none" stroke-width="1.4"/>
+<rect x="24" y="58" width="28" height="28" rx="6" fill="#9ca3af" stroke="none" stroke-width="1.4"/>
+<text x="60" y="77" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="start" font-weight="bold" fill="#374151" style="">LinguaLink</text>
+<rect x="30" y="101" width="12" height="12" rx="2" fill="#9ca3af" stroke="none" stroke-width="1.4"/>
+<text x="50" y="112" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#374151" style="">Overview</text>
+<rect x="20" y="130" width="150" height="30" rx="6" fill="#d1d5db" stroke="none" stroke-width="1.4"/>
+<rect x="30" y="139" width="12" height="12" rx="2" fill="#9ca3af" stroke="none" stroke-width="1.4"/>
+<text x="50" y="150" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#374151" style="">Users</text>
+<rect x="30" y="177" width="12" height="12" rx="2" fill="#9ca3af" stroke="none" stroke-width="1.4"/>
+<text x="50" y="188" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#374151" style="">Languages</text>
+<rect x="30" y="215" width="12" height="12" rx="2" fill="#9ca3af" stroke="none" stroke-width="1.4"/>
+<text x="50" y="226" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="normal" fill="#374151" style="">Reports</text>
+<rect x="180" y="44" width="810" height="50" rx="0" fill="#ffffff" stroke="#e5e7eb" stroke-width="1.4"/>
+<circle cx="880" cy="69" r="14" fill="#9ca3af" stroke="none" stroke-width="1.5"/>
+<text x="900" y="66" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#374151" style="">User name</text>
+<text x="900" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#6b7280" style="">role</text>
+<text x="200" y="125" font-family="Segoe UI, Arial, sans-serif" font-size="18" text-anchor="start" font-weight="bold" fill="#374151" style="">Users</text>
+<rect x="200" y="145" width="770" height="490" rx="8" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<rect x="214" y="160" width="230" height="30" rx="5" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="224" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#6b7280" style="">Search name or email  [Q]</text>
+<rect x="456" y="160" width="120" height="30" rx="5" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="466" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#6b7280" style="">Role v</text>
+<rect x="588" y="160" width="120" height="30" rx="5" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="598" y="180" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#6b7280" style="">Status v</text>
+<rect x="214" y="205" width="742" height="34" rx="0" fill="#f3f4f6" stroke="none" stroke-width="1.4"/>
+<text x="224" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#374151" style="">User</text>
+<text x="420" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#374151" style="">Country</text>
+<text x="520" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#374151" style="">Languages</text>
+<text x="640" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#374151" style="">Role</text>
+<text x="720" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#374151" style="">Status</text>
+<text x="800" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#374151" style="">Joined</text>
+<text x="870" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#374151" style="">Actions</text>
+<circle cx="236" cy="262" r="12" fill="#9ca3af" stroke="none" stroke-width="1.5"/>
+<text x="255" y="260" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#374151" style="">Display name</text>
+<text x="255" y="274" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#6b7280" style="">email@example.com</text>
+<text x="420" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#374151" style="">Country</text>
+<text x="520" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[AR] [EN B1]</text>
+<rect x="640" y="251" width="60" height="22" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="648" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">user v</text>
+<text x="720" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[active]</text>
+<text x="800" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">1 Dec 2026</text>
+<text x="870" y="266" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[Block] [Delete]</text>
+<line x1="214" y1="285" x2="956" y2="285" stroke="#e5e7eb" stroke-width="1.4"/>
+<circle cx="236" cy="308" r="12" fill="#9ca3af" stroke="none" stroke-width="1.5"/>
+<text x="255" y="306" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#374151" style="">Display name</text>
+<text x="255" y="320" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#6b7280" style="">email@example.com</text>
+<text x="420" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#374151" style="">Country</text>
+<text x="520" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[AR] [EN B1]</text>
+<rect x="640" y="297" width="60" height="22" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="648" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">user v</text>
+<text x="720" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[active]</text>
+<text x="800" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">1 Dec 2026</text>
+<text x="870" y="312" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[Block] [Delete]</text>
+<line x1="214" y1="331" x2="956" y2="331" stroke="#e5e7eb" stroke-width="1.4"/>
+<circle cx="236" cy="354" r="12" fill="#9ca3af" stroke="none" stroke-width="1.5"/>
+<text x="255" y="352" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#374151" style="">Display name</text>
+<text x="255" y="366" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#6b7280" style="">email@example.com</text>
+<text x="420" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#374151" style="">Country</text>
+<text x="520" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[AR] [EN B1]</text>
+<rect x="640" y="343" width="60" height="22" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="648" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">user v</text>
+<text x="720" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[active]</text>
+<text x="800" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">1 Dec 2026</text>
+<text x="870" y="358" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[Block] [Delete]</text>
+<line x1="214" y1="377" x2="956" y2="377" stroke="#e5e7eb" stroke-width="1.4"/>
+<circle cx="236" cy="400" r="12" fill="#9ca3af" stroke="none" stroke-width="1.5"/>
+<text x="255" y="398" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#374151" style="">Display name</text>
+<text x="255" y="412" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#6b7280" style="">email@example.com</text>
+<text x="420" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#374151" style="">Country</text>
+<text x="520" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[AR] [EN B1]</text>
+<rect x="640" y="389" width="60" height="22" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="648" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">user v</text>
+<text x="720" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[active]</text>
+<text x="800" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">1 Dec 2026</text>
+<text x="870" y="404" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[Block] [Delete]</text>
+<line x1="214" y1="423" x2="956" y2="423" stroke="#e5e7eb" stroke-width="1.4"/>
+<circle cx="236" cy="446" r="12" fill="#9ca3af" stroke="none" stroke-width="1.5"/>
+<text x="255" y="444" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#374151" style="">Display name</text>
+<text x="255" y="458" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#6b7280" style="">email@example.com</text>
+<text x="420" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#374151" style="">Country</text>
+<text x="520" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[AR] [EN B1]</text>
+<rect x="640" y="435" width="60" height="22" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="648" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">user v</text>
+<text x="720" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[active]</text>
+<text x="800" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">1 Dec 2026</text>
+<text x="870" y="450" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[Block] [Delete]</text>
+<line x1="214" y1="469" x2="956" y2="469" stroke="#e5e7eb" stroke-width="1.4"/>
+<circle cx="236" cy="492" r="12" fill="#9ca3af" stroke="none" stroke-width="1.5"/>
+<text x="255" y="490" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#374151" style="">Display name</text>
+<text x="255" y="504" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#6b7280" style="">email@example.com</text>
+<text x="420" y="496" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#374151" style="">Country</text>
+<text x="520" y="496" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[AR] [EN B1]</text>
+<rect x="640" y="481" width="60" height="22" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="648" y="496" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">user v</text>
+<text x="720" y="496" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[active]</text>
+<text x="800" y="496" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">1 Dec 2026</text>
+<text x="870" y="496" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[Block] [Delete]</text>
+<line x1="214" y1="515" x2="956" y2="515" stroke="#e5e7eb" stroke-width="1.4"/>
+<circle cx="236" cy="538" r="12" fill="#9ca3af" stroke="none" stroke-width="1.5"/>
+<text x="255" y="536" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="bold" fill="#374151" style="">Display name</text>
+<text x="255" y="550" font-family="Segoe UI, Arial, sans-serif" font-size="10.5" text-anchor="start" font-weight="normal" fill="#6b7280" style="">email@example.com</text>
+<text x="420" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" text-anchor="start" font-weight="normal" fill="#374151" style="">Country</text>
+<text x="520" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[AR] [EN B1]</text>
+<rect x="640" y="527" width="60" height="22" rx="4" fill="#ffffff" stroke="#9ca3af" stroke-width="1.4"/>
+<text x="648" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">user v</text>
+<text x="720" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[active]</text>
+<text x="800" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">1 Dec 2026</text>
+<text x="870" y="542" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="start" font-weight="normal" fill="#374151" style="">[Block] [Delete]</text>
+<line x1="214" y1="561" x2="956" y2="561" stroke="#e5e7eb" stroke-width="1.4"/>
+<text x="585" y="625" font-family="Segoe UI, Arial, sans-serif" font-size="11" text-anchor="middle" font-weight="normal" fill="#374151" style="">&lt; 1 2 &gt;  pagination</text></svg>

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" aria-label="Shield representing a safe community">
+  <rect x="10" y="10" width="180" height="130" rx="18" fill="#f0fdf4"/>
+  <path d="M100 26l44 16v28c0 28-18 46-44 56-26-10-44-28-44-56V42z" fill="#ffffff" stroke="#22c55e" stroke-width="4"/>
+  <path d="M82 76l12 12 24-26" fill="none" stroke="#16a34a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

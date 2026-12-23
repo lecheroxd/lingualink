@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="1140" viewBox="0 0 1160 1140"><rect width="100%" height="100%" fill="#ffffff"/><text x="580.0" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" fill="#1e1b4b" style="">Sequence Diagram 2 - Partner request, acceptance and messaging</text>
+<circle cx="140" cy="60" r="12" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="140" y1="72" x2="140" y2="108" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="118" y1="86" x2="162" y2="86" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="140" y1="108" x2="122" y2="134" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="140" y1="108" x2="158" y2="134" stroke="#1f2937" stroke-width="1.4"/>
+<text x="140" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827" style="">Requester</text>
+<line x1="140" y1="160" x2="140" y2="1110" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 5"/>
+<circle cx="350" cy="60" r="12" fill="#ffffff" stroke="#1f2937" stroke-width="1.5"/>
+<line x1="350" y1="72" x2="350" y2="108" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="328" y1="86" x2="372" y2="86" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="350" y1="108" x2="332" y2="134" stroke="#1f2937" stroke-width="1.4"/>
+<line x1="350" y1="108" x2="368" y2="134" stroke="#1f2937" stroke-width="1.4"/>
+<text x="350" y="154" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#111827" style="">Receiver</text>
+<line x1="350" y1="160" x2="350" y2="1110" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="475" y="60" width="170" height="44" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+<text x="560" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827" style="">React frontend</text>
+<line x1="560" y1="104" x2="560" y2="1110" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="685" y="60" width="170" height="44" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+<text x="770" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827" style="">Express API</text>
+<line x1="770" y1="104" x2="770" y2="1110" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 5"/>
+<rect x="895" y="60" width="170" height="44" rx="6" fill="#eef2ff" stroke="#4338ca" stroke-width="1.4"/>
+<text x="980" y="80" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="bold" fill="#111827" style="">SQLite DB</text>
+<line x1="980" y1="104" x2="980" y2="1110" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="5 5"/>
+<text x="20" y="190" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#4338ca" style="">1. Send a partner request</text>
+<polyline points="140,216 554,216" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="554,216 543.8683290659683,220.28360176539516 543.8683290659683,211.71639823460484" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="350.0" y="209" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">click Connect, write introduction</text>
+<polyline points="560,256 764,256" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="764,256 753.8683290659683,260.28360176539513 753.8683290659683,251.71639823460484" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="665.0" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">POST /api/connections {receiverId, introMessage}</text>
+<polyline points="770,296 974,296" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="974,296 963.8683290659683,300.28360176539513 963.8683290659683,291.71639823460487" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="875.0" y="289" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">check receiver is active + no existing pair</text>
+<polyline points="770,336 974,336" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="974,336 963.8683290659683,340.28360176539513 963.8683290659683,331.71639823460487" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="875.0" y="329" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">INSERT connection (status = pending)</text>
+<polyline points="770,376 566,376" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="575.9049181258795,371.21537912477646 566,376 575.9049181258795,380.78462087522354" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="665.0" y="369" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">201 {connection}</text>
+<polyline points="560,416 146,416" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="155.90491812587945,411.21537912477646 146,416 155.90491812587945,420.78462087522354" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="350.0" y="409" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">show &#x27;Request sent&#x27;</text>
+<text x="20" y="456" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#4338ca" style="">2. The receiver accepts</text>
+<polyline points="350,482 554,482" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="554,482 543.8683290659683,486.28360176539513 543.8683290659683,477.71639823460487" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="455.0" y="475" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">open Connections, click Accept</text>
+<polyline points="560,522 764,522" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="764,522 753.8683290659683,526.2836017653951 753.8683290659683,517.7163982346049" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="665.0" y="515" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">PUT /api/connections/:id {status: &#x27;accepted&#x27;}</text>
+<polyline points="770,554 810,554 810,574 776,574" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="776,574 786.1316709340317,569.7163982346049 786.1316709340317,578.2836017653951" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="818" y="568" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">only receiver; status must be pending (else 403/409)</text>
+<polyline points="770,606 974,606" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="974,606 963.8683290659683,610.2836017653951 963.8683290659683,601.7163982346049" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="875.0" y="599" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">UPDATE connections SET status = &#x27;accepted&#x27;</text>
+<polyline points="770,646 566,646" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="575.9049181258795,641.2153791247765 566,646 575.9049181258795,650.7846208752235" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="665.0" y="639" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">200 {connection}</text>
+<text x="20" y="686" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#4338ca" style="">3. Partners exchange messages</text>
+<polyline points="140,712 554,712" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="554,712 543.8683290659683,716.2836017653951 543.8683290659683,707.7163982346049" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="350.0" y="705" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">type message, press Send</text>
+<polyline points="560,752 764,752" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="764,752 753.8683290659683,756.2836017653951 753.8683290659683,747.7163982346049" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="665.0" y="745" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">POST /api/connections/:id/messages {content}</text>
+<polyline points="770,792 974,792" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="974,792 963.8683290659683,796.2836017653951 963.8683290659683,787.7163982346049" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="875.0" y="785" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">verify accepted; INSERT message</text>
+<polyline points="770,832 566,832" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="575.9049181258795,827.2153791247765 566,832 575.9049181258795,836.7846208752235" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="665.0" y="825" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">201 {message}</text>
+<rect x="450" y="850" width="640" height="136" rx="2" fill="none" stroke="#7c3aed" stroke-width="1.3"/>
+<polygon points="450,850 510,850 516,858 516,868 450,868" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.4"/>
+<text x="456" y="863" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#5b21b6" style="">loop</text>
+<text x="524" y="863" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#5b21b6" style="font-style:italic;">[every 4 seconds while the chat is open]</text>
+<polyline points="560,886 764,886" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="764,886 753.8683290659683,890.2836017653951 753.8683290659683,881.7163982346049" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="665.0" y="879" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">GET /api/connections/:id/messages</text>
+<polyline points="770,926 974,926" fill="none" stroke="#1f2937" stroke-width="1.4"/>
+<polygon points="974,926 963.8683290659683,930.2836017653951 963.8683290659683,921.7163982346049" fill="#1f2937" stroke="#1f2937" stroke-width="1.4"/>
+<text x="875.0" y="919" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">UPDATE read_at; SELECT messages</text>
+<polyline points="770,966 566,966" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="575.9049181258795,961.2153791247765 566,966 575.9049181258795,970.7846208752235" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="665.0" y="959" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">200 {messages}</text>
+<polyline points="560,1026 356,1026" fill="none" stroke="#1f2937" stroke-width="1.4" stroke-dasharray="6 4"/>
+<polyline points="365.9049181258794,1021.2153791247765 356,1026 365.9049181258794,1030.7846208752235" fill="none" stroke="#1f2937" stroke-width="1.5"/>
+<text x="455.0" y="1019" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#111827" style="">display new message</text></svg>

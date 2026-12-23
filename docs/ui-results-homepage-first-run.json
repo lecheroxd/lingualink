@@ -1,0 +1,136 @@
+{
+  "runAt": "2026-12-23T15:53:13.149Z",
+  "results": [
+    {
+      "id": "UI-01",
+      "title": "Login page rejects a wrong password with an error message",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-02",
+      "title": "Registration form validates input and creates an account",
+      "result": "Fail",
+      "error": "locator.waitFor: Timeout 8000ms exceeded."
+    },
+    {
+      "id": "UI-03",
+      "title": "User logs in and sees dashboard statistics and suggestions",
+      "result": "Fail",
+      "error": "locator.fill: Timeout 8000ms exceeded."
+    },
+    {
+      "id": "UI-04",
+      "title": "Partner search lists compatible partners and filters by language",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-05",
+      "title": "User sends a partner request with an introduction message",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-06",
+      "title": "User opens a public profile with compatibility details",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-07",
+      "title": "User accepts a received partner request",
+      "result": "Fail",
+      "error": "locator.waitFor: Timeout 8000ms exceeded."
+    },
+    {
+      "id": "UI-08",
+      "title": "Partners exchange messages in the chat",
+      "result": "Fail",
+      "error": "locator.click: Timeout 8000ms exceeded."
+    },
+    {
+      "id": "UI-09",
+      "title": "User adds a learning language to the profile",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-10",
+      "title": "A regular user cannot open administrator pages",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-11",
+      "title": "Logout ends the session and protects private pages",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-12",
+      "title": "Administrator sees the platform overview with the language chart",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-13",
+      "title": "Administrator searches users and blocks an account",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-14",
+      "title": "Administrator adds a language to the catalogue",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-15",
+      "title": "Administrator resolves an open report with a note",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-16",
+      "title": "Pages fit a 1280px wide screen without horizontal scrolling",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-17",
+      "title": "Layout adapts to a mobile screen (menu in a drawer)",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-18",
+      "title": "User edits and then deletes an own chat message",
+      "result": "Fail",
+      "error": "locator.waitFor: Timeout 8000ms exceeded."
+    },
+    {
+      "id": "UI-19",
+      "title": "User changes a language level and removes the language",
+      "result": "Fail",
+      "error": "locator.waitFor: Timeout 8000ms exceeded."
+    },
+    {
+      "id": "UI-20",
+      "title": "A wrong current password shows an error and keeps the user logged in",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-21",
+      "title": "A search without results shows an empty state instead of a blank page",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-22",
+      "title": "Administrator edits and then deletes a language",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-23",
+      "title": "Administrator unblocks the account blocked in UI-13",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-24",
+      "title": "Visitor homepage shows the live numbers from the database and leads to sign-up",
+      "result": "Pass"
+    },
+    {
+      "id": "UI-25",
+      "title": "A new message from a partner appears as a menu badge and a notification without reloading",
+      "result": "Pass"
+    }
+  ]
+}

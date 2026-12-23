@@ -1,0 +1,13 @@
+{
+  "name": "lingualink-e2e",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser tests of the LinguaLink user interface (uses the installed Google Chrome)",
+  "type": "module",
+  "scripts": {
+    "test": "node ui-tests.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.66.1"
+  }
+}

@@ -1,0 +1,35 @@
+/**
+ * Card summarising a potential partner and why they match.
+ */
+import { Link } from 'react-router-dom';
+import { Button, Card, Progress, Space, Tag, Typography } from 'antd';
+import { EnvironmentOutlined } from '@ant-design/icons';
+import { MATCH_LABELS } from '../utils/format';
+import LanguageTags from './LanguageTags';
+import UserAvatar from './UserAvatar';
+import ConnectButton from './ConnectButton';
+
+export default function PartnerCard({ partner, onConnectionChange }) {
+  const label = MATCH_LABELS[partner.match.matchType];
+  return (
+    <Card className="partner-card" data-testid="partner-card">
+      <div className="partner-card-head">
+        <UserAvatar id={partner.id} name={partner.displayName} size={52} />
+        <div style={{ flex: 1, minWidth: 0 }}>
+          <Link to={`/users/${partner.id}`} className="partner-name">{partner.displayName}</Link>
+          <div className="muted"><EnvironmentOutlined /> {partner.country || 'Unknown country'}</div>
+        </div>
+        <Progress type="circle" percent={partner.match.score} size={48} format={(value) => `${value}`} />
+      </div>
+      <Tag color={label.color} style={{ marginBottom: 8 }}>{label.text}</Tag>
+      <LanguageTags native={partner.native} learning={partner.learning} />
+      <Typography.Paragraph type="secondary" ellipsis={{ rows: 2 }} className="partner-bio">
+        {partner.bio || 'No introduction yet.'}
+      </Typography.Paragraph>
+      <Space wrap style={{ width: '100%', justifyContent: 'space-between' }}>
+        <Link to={`/users/${partner.id}`}><Button>View profile</Button></Link>
+        <ConnectButton partner={partner} connection={partner.connection} onChange={(connection) => onConnectionChange?.(partner.id, connection)} />
+      </Space>
+    </Card>
+  );
+}

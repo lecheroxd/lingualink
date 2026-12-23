@@ -1,0 +1,269 @@
+
+> lingualink-backend@1.0.0 test
+> node --test tests/
+
+TAP version 13
+# Subtest: TC-01 register a new user with valid data
+ok 1 - TC-01 register a new user with valid data
+  ---
+  duration_ms: 133.2097
+  ...
+# Subtest: TC-02 register with an email that already exists is refused
+ok 2 - TC-02 register with an email that already exists is refused
+  ---
+  duration_ms: 6.0035
+  ...
+# Subtest: TC-03 register with invalid data returns field errors
+ok 3 - TC-03 register with invalid data returns field errors
+  ---
+  duration_ms: 6.2324
+  ...
+# Subtest: TC-04 login with correct credentials returns a JWT
+ok 4 - TC-04 login with correct credentials returns a JWT
+  ---
+  duration_ms: 70.3221
+  ...
+# Subtest: TC-05 login with a wrong password is rejected
+ok 5 - TC-05 login with a wrong password is rejected
+  ---
+  duration_ms: 64.2277
+  ...
+# Subtest: TC-06 a blocked user cannot log in
+ok 6 - TC-06 a blocked user cannot log in
+  ---
+  duration_ms: 65.6237
+  ...
+# Subtest: TC-07 protected routes require a token
+ok 7 - TC-07 protected routes require a token
+  ---
+  duration_ms: 6.2326
+  ...
+# Subtest: TC-08 a regular user cannot use administrator endpoints
+ok 8 - TC-08 a regular user cannot use administrator endpoints
+  ---
+  duration_ms: 69.8904
+  ...
+# Subtest: TC-09 logout revokes the token
+ok 9 - TC-09 logout revokes the token
+  ---
+  duration_ms: 68.9342
+  ...
+# Subtest: TC-10 a user updates their profile
+ok 10 - TC-10 a user updates their profile
+  ---
+  duration_ms: 66.8803
+  ...
+# Subtest: TC-11 a user adds, updates and deletes a language, with rule checks
+ok 11 - TC-11 a user adds, updates and deletes a language, with rule checks
+  ---
+  duration_ms: 76.3189
+  ...
+# Subtest: TC-12 partner discovery returns compatible users sorted by score and supports filters
+ok 12 - TC-12 partner discovery returns compatible users sorted by score and supports filters
+  ---
+  duration_ms: 81.0646
+  ...
+# Subtest: TC-13 a user sends a partner request; duplicates are refused
+ok 13 - TC-13 a user sends a partner request; duplicates are refused
+  ---
+  duration_ms: 68.9919
+  ...
+# Subtest: TC-14 only the receiver can accept a pending request
+ok 14 - TC-14 only the receiver can accept a pending request
+  ---
+  duration_ms: 136.87
+  ...
+# Subtest: TC-15 accepted partners exchange messages; other users cannot read them
+ok 15 - TC-15 accepted partners exchange messages; other users cannot read them
+  ---
+  duration_ms: 197.0525
+  ...
+# Subtest: TC-16 a user edits and deletes only their own messages
+ok 16 - TC-16 a user edits and deletes only their own messages
+  ---
+  duration_ms: 136.9713
+  ...
+# Subtest: TC-17 a user reports another user and an administrator resolves the report
+ok 17 - TC-17 a user reports another user and an administrator resolves the report
+  ---
+  duration_ms: 139.6387
+  ...
+# Subtest: TC-18 blocking a user immediately rejects their existing token
+ok 18 - TC-18 blocking a user immediately rejects their existing token
+  ---
+  duration_ms: 137.3936
+  ...
+# Subtest: TC-19 administrator manages the language catalogue
+ok 19 - TC-19 administrator manages the language catalogue
+  ---
+  duration_ms: 70.4948
+  ...
+# Subtest: TC-20 administrator searches and filters users
+ok 20 - TC-20 administrator searches and filters users
+  ---
+  duration_ms: 68.3451
+  ...
+# Subtest: TC-21 a user changes their password and logs in with the new one
+ok 21 - TC-21 a user changes their password and logs in with the new one
+  ---
+  duration_ms: 307.2163
+  ...
+# Subtest: TC-22 deleting an account also deletes its languages and connections
+ok 22 - TC-22 deleting an account also deletes its languages and connections
+  ---
+  duration_ms: 132.6628
+  ...
+# Subtest: TC-23 unknown routes and malformed JSON return clear errors
+ok 23 - TC-23 unknown routes and malformed JSON return clear errors
+  ---
+  duration_ms: 3.3012
+  ...
+# Subtest: TC-24 a request can be cancelled by a member only, and sent again afterwards
+ok 24 - TC-24 a request can be cancelled by a member only, and sent again afterwards
+  ---
+  duration_ms: 137.2253
+  ...
+# Subtest: TC-25 password length boundaries at registration: 7 / 8 / 64 / 65 characters
+ok 25 - TC-25 password length boundaries at registration: 7 / 8 / 64 / 65 characters
+  ---
+  duration_ms: 140.3569
+  ...
+# Subtest: TC-26 profile field boundaries: display name 1/2/50/51 and bio 500/501 characters
+ok 26 - TC-26 profile field boundaries: display name 1/2/50/51 and bio 500/501 characters
+  ---
+  duration_ms: 75.7194
+  ...
+# Subtest: TC-27 message and request text boundaries: 1000/1001 and 300/301 characters
+ok 27 - TC-27 message and request text boundaries: 1000/1001 and 300/301 characters
+  ---
+  duration_ms: 73.1112
+  ...
+# Subtest: TC-28 every response uses the unified body { code, message, data }
+ok 28 - TC-28 every response uses the unified body { code, message, data }
+  ---
+  duration_ms: 131.0364
+  ...
+# Subtest: TC-29 pagination boundaries on the administrator user list
+ok 29 - TC-29 pagination boundaries on the administrator user list
+  ---
+  duration_ms: 73.8579
+  ...
+# Subtest: TC-30 the API contract is published as OpenAPI and Swagger UI
+ok 30 - TC-30 the API contract is published as OpenAPI and Swagger UI
+  ---
+  duration_ms: 4.5599
+  ...
+# Subtest: TC-31 list and delete endpoints: language search, connection filters, admin deletes
+ok 31 - TC-31 list and delete endpoints: language search, connection filters, admin deletes
+  ---
+  duration_ms: 137.6649
+  ...
+# Subtest: TC-32 public homepage statistics are anonymous and match the database
+ok 32 - TC-32 public homepage statistics are anonymous and match the database
+  ---
+  duration_ms: 72.2257
+  ...
+# Subtest: UT-01 mutual exchange gets the maximum score of 100
+ok 33 - UT-01 mutual exchange gets the maximum score of 100
+  ---
+  duration_ms: 2.7106
+  ...
+# Subtest: UT-02 partner who only speaks my target language scores 50
+ok 34 - UT-02 partner who only speaks my target language scores 50
+  ---
+  duration_ms: 0.3226
+  ...
+# Subtest: UT-03 partner who only learns my native language scores 40
+ok 35 - UT-03 partner who only learns my native language scores 40
+  ---
+  duration_ms: 0.3386
+  ...
+# Subtest: UT-04 users without any language overlap are not compatible
+ok 36 - UT-04 users without any language overlap are not compatible
+  ---
+  duration_ms: 0.2377
+  ...
+# Subtest: UT-05 sortMatches orders by score, then by newest account
+ok 37 - UT-05 sortMatches orders by score, then by newest account
+  ---
+  duration_ms: 12.5229
+  ...
+# Subtest: UT-13 each HttpError helper sets its HTTP status and default business code
+ok 38 - UT-13 each HttpError helper sets its HTTP status and default business code
+  ---
+  duration_ms: 2.5258
+  ...
+# Subtest: UT-14 ok() and created() wrap data in { code: 0, message, data }
+ok 39 - UT-14 ok() and created() wrap data in { code: 0, message, data }
+  ---
+  duration_ms: 0.3406
+  ...
+# Subtest: UT-15 the global error handler converts every error type into the unified body
+ok 40 - UT-15 the global error handler converts every error type into the unified body
+  ---
+  duration_ms: 0.4865
+  ...
+# Subtest: UT-10 a signed JWT can be verified and contains id, role and token version
+ok 41 - UT-10 a signed JWT can be verified and contains id, role and token version
+  ---
+  duration_ms: 4.9428
+  ...
+# Subtest: UT-11 a modified JWT is rejected
+ok 42 - UT-11 a modified JWT is rejected
+  ---
+  duration_ms: 1.6313
+  ...
+# Subtest: UT-12 parsePagination applies defaults and limits
+ok 43 - UT-12 parsePagination applies defaults and limits
+  ---
+  duration_ms: 0.6272
+  ...
+# Subtest: UT-19 parsePagination boundaries: pageSize 0 / 1 / 50 / 51 and invalid page numbers
+ok 44 - UT-19 parsePagination boundaries: pageSize 0 / 1 / 50 / 51 and invalid page numbers
+  ---
+  duration_ms: 0.1455
+  ...
+# Subtest: UT-06 validate trims strings and keeps only declared fields
+ok 45 - UT-06 validate trims strings and keeps only declared fields
+  ---
+  duration_ms: 2.6948
+  ...
+# Subtest: UT-07 validate reports every invalid field with a 400 error
+ok 46 - UT-07 validate reports every invalid field with a 400 error
+  ---
+  duration_ms: 0.5639
+  ...
+# Subtest: UT-08 password rule requires 8+ characters with a letter and a digit
+ok 47 - UT-08 password rule requires 8+ characters with a letter and a digit
+  ---
+  duration_ms: 0.2068
+  ...
+# Subtest: UT-09 parseId accepts positive integers and rejects anything else
+ok 48 - UT-09 parseId accepts positive integers and rejects anything else
+  ---
+  duration_ms: 0.737
+  ...
+# Subtest: UT-16 string length boundaries: min-1 / min / max / max+1
+ok 49 - UT-16 string length boundaries: min-1 / min / max / max+1
+  ---
+  duration_ms: 0.3111
+  ...
+# Subtest: UT-17 integer equivalence classes: valid, below minimum, decimal, text
+ok 50 - UT-17 integer equivalence classes: valid, below minimum, decimal, text
+  ---
+  duration_ms: 0.3056
+  ...
+# Subtest: UT-18 password pattern boundaries: 7 / 8 / 64 / 65 characters
+ok 51 - UT-18 password pattern boundaries: 7 / 8 / 64 / 65 characters
+  ---
+  duration_ms: 0.1446
+  ...
+1..51
+# tests 51
+# suites 0
+# pass 51
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3314.2157

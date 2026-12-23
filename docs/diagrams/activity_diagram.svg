@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="1240" viewBox="0 0 1060 1240"><rect width="100%" height="100%" fill="#ffffff"/><text x="530.0" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" fill="#1e1b4b" style="">Activity Diagram - Finding a partner and starting an exchange</text>
+<rect x="40" y="50" width="490" height="1170" rx="0" fill="#fbfbff" stroke="#64748b" stroke-width="1.4"/>
+<rect x="530" y="50" width="490" height="1170" rx="0" fill="#f8fffb" stroke="#64748b" stroke-width="1.4"/>
+<rect x="40" y="50" width="490" height="36" rx="0" fill="#e0e7ff" stroke="#64748b" stroke-width="1.4"/>
+<rect x="530" y="50" width="490" height="36" rx="0" fill="#d1fae5" stroke="#64748b" stroke-width="1.4"/>
+<text x="285" y="74" font-family="Segoe UI, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827" style="">Learner (browser)</text>
+<text x="775" y="74" font-family="Segoe UI, Arial, sans-serif" font-size="15" text-anchor="middle" font-weight="bold" fill="#111827" style="">LinguaLink system (API + database)</text>
+<circle cx="285" cy="115" r="12" fill="#111827" stroke="#111827" stroke-width="1.5"/>
+<polyline points="285,127 285,160" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="285,160 280.71639823460487,149.86832906596825 289.28360176539513,149.86832906596825" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="150.0" y="160.5" width="270" height="39" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="285" y="185.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Enter email and password</text>
+<polyline points="420,180 640,180" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="640,180 629.8683290659683,184.28360176539516 629.8683290659683,175.71639823460484" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="640.0" y="160.5" width="270" height="39" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="775" y="185.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Verify credentials (bcrypt)</text>
+<polyline points="775,200 775,240" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="775,240 770.7163982346049,229.86832906596825 779.2836017653951,229.86832906596825" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<polygon points="775,242 793,260 775,278 757,260" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<polyline points="757,260 285,260 285,286" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="285,286 280.71639823460487,275.8683290659683 289.28360176539513,275.8683290659683" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="630.76" y="240.0" width="68.48" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="665" y="252.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">[invalid]</text>
+<rect x="150.0" y="277.0" width="270" height="56" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="285" y="301.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Read error message,</text>
+<text x="285" y="318.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">correct the input</text>
+<polyline points="150,305 70,305 70,180 150,180" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="150,180 139.86832906596825,184.28360176539516 139.86832906596825,175.71639823460484" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<polyline points="775,278 775,330" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="775,330 770.7163982346049,319.8683290659683 779.2836017653951,319.8683290659683" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="787.48" y="292.0" width="55.040000000000006" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="815" y="304.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">[valid]</text>
+<rect x="640.0" y="322.0" width="270" height="56" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="775" y="346.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Issue JWT and load dashboard</text>
+<text x="775" y="363.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">(statistics + 4 suggestions)</text>
+<polyline points="640,350 420,420" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="420,420 428.3559267060641,412.8460857649197 430.9535341492357,421.0099948720304" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="150.0" y="393.5" width="270" height="73" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="285" y="418.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Open &#x27;Find partners&#x27;</text>
+<text x="285" y="435.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">and set filters (language,</text>
+<text x="285" y="452.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">country, keyword, mutual)</text>
+<polyline points="420,430 640,500" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="640,500 629.0464658507643,501.0099948720304 631.6440732939359,492.8460857649197" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="640.0" y="482.0" width="270" height="56" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="775" y="506.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Compute match score for each</text>
+<text x="775" y="523.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">active user and apply filters</text>
+<polyline points="775,540 775,575" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="775,575 770.7163982346049,564.8683290659683 779.2836017653951,564.8683290659683" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<polygon points="775,577 793,595 775,613 757,595" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<polyline points="757,595 285,595 285,625" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="285,625 280.71639823460487,614.8683290659683 289.28360176539513,614.8683290659683" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="580.52" y="575.0" width="128.96" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="645" y="587.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">[no partner found]</text>
+<rect x="150.0" y="625.5" width="270" height="39" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="285" y="650.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Change or remove filters</text>
+<polyline points="150,645 60,645 60,430 150,430" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="150,430 139.86832906596825,434.28360176539513 139.86832906596825,425.71639823460487" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<polyline points="775,613 775,680" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="775,680 770.7163982346049,669.8683290659683 779.2836017653951,669.8683290659683" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="757.24" y="634.5" width="115.52000000000001" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="815" y="646.5" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">[partners found]</text>
+<rect x="640.0" y="680.5" width="270" height="39" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="775" y="705.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Show partners sorted by score</text>
+<polyline points="640,700 420,760" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="420,760 428.64757938188245,753.201517019655 430.901759749797,761.4668450353416" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="150.0" y="742.0" width="270" height="56" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="285" y="766.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Choose a partner and send</text>
+<text x="285" y="783.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">a request with an introduction</text>
+<polyline points="420,770 640,830" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="640,830 629.098240250203,831.4668450353416 631.3524206181175,823.201517019655" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="640.0" y="820.5" width="270" height="39" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="775" y="845.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Create connection (pending)</text>
+<polyline points="775,860 775,895" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="775,895 770.7163982346049,884.8683290659683 779.2836017653951,884.8683290659683" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<polygon points="775,897 793,915 775,933 757,915" fill="#fff7ed" stroke="#c2410c" stroke-width="1.4"/>
+<text x="749" y="920" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="end" font-weight="normal" fill="#6b7280" style="font-style:italic;">receiver&#x27;s decision</text>
+<polyline points="793,915 930,915 930,1070" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="930,1070 925.7163982346049,1059.8683290659683 934.2836017653951,1059.8683290659683" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="832.4" y="893.0" width="75.2" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="870" y="905.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">[declined]</text>
+<rect x="850.0" y="1070.5" width="160" height="39" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="930" y="1095.0" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Mark as declined</text>
+<polyline points="930,1110 930,1170 791,1170" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="791,1170 801.1316709340317,1165.7163982346049 801.1316709340317,1174.2836017653951" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<polyline points="775,933 775,985" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="775,985 770.7163982346049,974.8683290659683 779.2836017653951,974.8683290659683" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="777.4" y="947.0" width="75.2" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="815" y="959.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">[accepted]</text>
+<rect x="665.0" y="977.0" width="220" height="56" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="775" y="1001.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Mark as accepted,</text>
+<text x="775" y="1018.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">enable private chat</text>
+<polyline points="665,1005 420,1070" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="420,1070 428.69441951229044,1063.261523217796 430.89134777119074,1071.5422528090355" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<rect x="150.0" y="1052.0" width="270" height="56" rx="16" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<text x="285" y="1076.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">Exchange messages</text>
+<text x="285" y="1093.5" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="middle" font-weight="normal" fill="#111827" style="">(edit / delete own messages)</text>
+<polyline points="420,1080 745,1170" fill="none" stroke="#334155" stroke-width="1.4"/>
+<polygon points="745,1170 734.0926008380892,1171.4243045751336 736.3790082601008,1163.1678333289804" fill="#334155" stroke="#334155" stroke-width="1.4"/>
+<circle cx="775" cy="1170" r="14" fill="#ffffff" stroke="#111827" stroke-width="2"/>
+<circle cx="775" cy="1170" r="8" fill="#111827" stroke="#111827" stroke-width="1.5"/></svg>

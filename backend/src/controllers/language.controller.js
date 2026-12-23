@@ -1,0 +1,39 @@
+/**
+ * Controller for /api/languages (catalogue).
+ */
+const languageService = require('../services/language.service');
+const { validate, parseId, requireAtLeastOneField } = require('../utils/validate');
+const { ok, created, noContent } = require('../utils/response');
+
+const LANGUAGE_CODE_PATTERN = /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/;
+const languageRules = (required) => ({
+  code: { required, type: 'string', maxLength: 10, pattern: LANGUAGE_CODE_PATTERN, patternMessage: 'code must be an ISO code such as "en" or "pt-BR"' },
+  name: { required, type: 'string', minLength: 2, maxLength: 50 },
+});
+
+// GET /api/languages?q=
+function list(req, res) {
+  const keyword = typeof req.query.q === 'string' ? req.query.q.trim() : '';
+  ok(res, { languages: languageService.listLanguages(keyword) });
+}
+
+// POST /api/languages (admin)
+function create(req, res) {
+  created(res, { language: languageService.createLanguage(validate(req.body, languageRules(true))) });
+}
+
+// PUT /api/languages/:id (admin)
+function update(req, res) {
+  const id = parseId(req.params.id);
+  const data = validate(req.body, languageRules(false));
+  requireAtLeastOneField(data);
+  ok(res, { language: languageService.updateLanguage(id, data) });
+}
+
+// DELETE /api/languages/:id (admin)
+function remove(req, res) {
+  languageService.deleteLanguage(parseId(req.params.id));
+  noContent(res);
+}
+
+module.exports = { list, create, update, remove };

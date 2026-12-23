@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="820" viewBox="0 0 1200 820"><rect width="100%" height="100%" fill="#ffffff"/><text x="600.0" y="30" font-family="Segoe UI, Arial, sans-serif" font-size="20" text-anchor="middle" font-weight="bold" fill="#1e1b4b" style="">LinguaLink - Entity Relationship Diagram (physical model)</text>
+<rect x="40" y="70" width="290" height="258" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<path d="M40 100 V76 Q40 70 46 70 H324 Q330 70 330 76 V100 Z" fill="#4338ca"/>
+<text x="185.0" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#ffffff" style="">users</text>
+<text x="50" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#b45309" style="">id  INTEGER  PK</text>
+<text x="50" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">email  VARCHAR(100)  UNIQUE</text>
+<text x="50" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">password_hash  VARCHAR(255)</text>
+<text x="50" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">display_name  VARCHAR(50)</text>
+<text x="50" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">role  &#x27;user&#x27; | &#x27;admin&#x27;</text>
+<text x="50" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">status  &#x27;active&#x27; | &#x27;blocked&#x27;</text>
+<text x="50" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">country  VARCHAR(60)</text>
+<text x="50" y="271" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">bio  VARCHAR(500)</text>
+<text x="50" y="293" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">token_version  INTEGER</text>
+<text x="50" y="315" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">created_at / updated_at  DATETIME</text>
+<rect x="470" y="70" width="290" height="192" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<path d="M470 100 V76 Q470 70 476 70 H754 Q760 70 760 76 V100 Z" fill="#4338ca"/>
+<text x="615.0" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#ffffff" style="">user_languages</text>
+<text x="480" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#b45309" style="">id  INTEGER  PK</text>
+<text x="480" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8" style="">user_id  FK -&gt; users.id</text>
+<text x="480" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8" style="">language_id  FK -&gt; languages.id</text>
+<text x="480" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">type  &#x27;native&#x27; | &#x27;learning&#x27;</text>
+<text x="480" y="205" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">level  NATIVE | A1..C2</text>
+<text x="480" y="227" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">created_at  DATETIME</text>
+<text x="480" y="249" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">UNIQUE (user_id, language_id)</text>
+<rect x="880" y="70" width="280" height="126" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<path d="M880 100 V76 Q880 70 886 70 H1154 Q1160 70 1160 76 V100 Z" fill="#4338ca"/>
+<text x="1020.0" y="90" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#ffffff" style="">languages</text>
+<text x="890" y="117" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#b45309" style="">id  INTEGER  PK</text>
+<text x="890" y="139" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">code  VARCHAR(10)  UNIQUE</text>
+<text x="890" y="161" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">name  VARCHAR(50)  UNIQUE</text>
+<text x="890" y="183" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">created_at  DATETIME</text>
+<rect x="40" y="500" width="290" height="192" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<path d="M40 530 V506 Q40 500 46 500 H324 Q330 500 330 506 V530 Z" fill="#4338ca"/>
+<text x="185.0" y="520" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#ffffff" style="">connections</text>
+<text x="50" y="547" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#b45309" style="">id  INTEGER  PK</text>
+<text x="50" y="569" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8" style="">requester_id  FK -&gt; users.id</text>
+<text x="50" y="591" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8" style="">receiver_id  FK -&gt; users.id</text>
+<text x="50" y="613" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">status  pending|accepted|declined</text>
+<text x="50" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">intro_message  VARCHAR(300)</text>
+<text x="50" y="657" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">created_at / updated_at</text>
+<text x="50" y="679" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">UNIQUE pair (min id, max id)</text>
+<rect x="470" y="500" width="300" height="192" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<path d="M470 530 V506 Q470 500 476 500 H764 Q770 500 770 506 V530 Z" fill="#4338ca"/>
+<text x="620.0" y="520" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#ffffff" style="">messages</text>
+<text x="480" y="547" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#b45309" style="">id  INTEGER  PK</text>
+<text x="480" y="569" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8" style="">connection_id  FK -&gt; connections.id</text>
+<text x="480" y="591" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8" style="">sender_id  FK -&gt; users.id</text>
+<text x="480" y="613" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">content  VARCHAR(1000)</text>
+<text x="480" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">is_edited  0 | 1</text>
+<text x="480" y="657" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">created_at  DATETIME</text>
+<text x="480" y="679" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">read_at  DATETIME NULL</text>
+<rect x="880" y="500" width="280" height="214" rx="6" fill="#ffffff" stroke="#334155" stroke-width="1.4"/>
+<path d="M880 530 V506 Q880 500 886 500 H1154 Q1160 500 1160 506 V530 Z" fill="#4338ca"/>
+<text x="1020.0" y="520" font-family="Segoe UI, Arial, sans-serif" font-size="14" text-anchor="middle" font-weight="bold" fill="#ffffff" style="">reports</text>
+<text x="890" y="547" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="bold" fill="#b45309" style="">id  INTEGER  PK</text>
+<text x="890" y="569" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8" style="">reporter_id  FK -&gt; users.id</text>
+<text x="890" y="591" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#1d4ed8" style="">reported_user_id  FK -&gt; users.id</text>
+<text x="890" y="613" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">reason  spam|harassment|...</text>
+<text x="890" y="635" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">details  VARCHAR(500)</text>
+<text x="890" y="657" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">status  open|resolved|dismissed</text>
+<text x="890" y="679" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">admin_note  VARCHAR(500)</text>
+<text x="890" y="701" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="start" font-weight="normal" fill="#111827" style="">created_at / resolved_at</text>
+<polyline points="330,140 470,140" fill="none" stroke="#334155" stroke-width="1.4"/>
+<rect x="385.92" y="121.0" width="28.160000000000004" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="400" y="133.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">has</text>
+<text x="338" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">1</text>
+<text x="432" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">0..*</text>
+<polyline points="880,140 760,140" fill="none" stroke="#334155" stroke-width="1.4"/>
+<rect x="792.48" y="121.0" width="55.040000000000006" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="820" y="133.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">used in</text>
+<text x="866" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">1</text>
+<text x="764" y="158" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">0..*</text>
+<polyline points="110,328 110,500" fill="none" stroke="#334155" stroke-width="1.4"/>
+<rect x="38.8" y="413.0" width="142.4" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="110" y="425.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">sends (requester_id)</text>
+<text x="116" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">1</text>
+<text x="116" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">0..*</text>
+<polyline points="260,328 260,500" fill="none" stroke="#334155" stroke-width="1.4"/>
+<rect x="182.07999999999998" y="443.0" width="155.84" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="260" y="455.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">receives (receiver_id)</text>
+<text x="266" y="346" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">1</text>
+<text x="266" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">0..*</text>
+<polyline points="330,600 470,600" fill="none" stroke="#334155" stroke-width="1.4"/>
+<rect x="369.12" y="581.0" width="61.760000000000005" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="400" y="593.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">contains</text>
+<text x="338" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">1</text>
+<text x="432" y="618" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">0..*</text>
+<polyline points="330,300 560,300 560,500" fill="none" stroke="#334155" stroke-width="1.4"/>
+<rect x="405.52" y="282.0" width="128.96" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="470" y="294.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">writes (sender_id)</text>
+<text x="338" y="318" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">1</text>
+<text x="566" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">0..*</text>
+<polyline points="330,320 950,320 950,500" fill="none" stroke="#334155" stroke-width="1.4"/>
+<rect x="732.16" y="302.0" width="135.68" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="800" y="314.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">files (reporter_id)</text>
+<text x="956" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">0..*</text>
+<polyline points="330,310 345,310 345,380 1080,380 1080,500" fill="none" stroke="#334155" stroke-width="1.4"/>
+<rect x="755.2" y="362.0" width="209.60000000000002" height="15.600000000000001" fill="#ffffff" opacity="0.9"/>
+<text x="860" y="374.0" font-family="Segoe UI, Arial, sans-serif" font-size="12" text-anchor="middle" font-weight="normal" fill="#374151" style="">is reported (reported_user_id)</text>
+<text x="1086" y="492" font-family="Segoe UI, Arial, sans-serif" font-size="13" text-anchor="start" font-weight="bold" fill="#be123c" style="">0..*</text>
+<polygon points="40,740 1148,740 1160,752 1160,800 40,800" fill="#fefce8" stroke="#a16207" stroke-width="1.4"/>
+<text x="48" y="758.0" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">Every foreign key is enforced (PRAGMA foreign_keys = ON). Deleting a user cascades to user_languages, connections, messages and reports;</text>
+<text x="48" y="774.875" font-family="Segoe UI, Arial, sans-serif" font-size="12.5" text-anchor="start" font-weight="normal" fill="#3f3f46" style="">deleting a language is RESTRICTED while a profile uses it. All non-key attributes depend only on their table&#x27;s key (Third Normal Form).</text></svg>
