@@ -435,3 +435,18 @@ test('TC-34 the Authorization header: scheme in any case is accepted, other sche
   assert.equal(empty.status, 401);
   assert.equal((await empty.json()).code, 40101);
 });
+
+test('TC-35 after 5 wrong passwords the login is refused with 429, even with the right password', async () => {
+  const attempt = (password) => api.request('POST', '/auth/login', { body: { email: 'emily@example.com', password } });
+  for (let i = 1; i <= 5; i += 1) {
+    const wrong = await attempt('WrongPass1');
+    assert.equal(wrong.status, 401);
+    assert.equal(wrong.code, 40103);
+  }
+  const locked = await attempt('Password@123');
+  assert.equal(locked.status, 429);
+  assert.equal(locked.code, 42901);
+  assert.match(locked.message, /Try again in \d+ minute/);
+  // Other accounts can still log in
+  assert.equal((await api.request('POST', '/auth/login', { body: { email: 'youssef@example.com', password: 'Password@123' } })).status, 200);
+});
