@@ -74,12 +74,30 @@ function findPartners(userId, filters = {}) {
   return sortMatches(results);
 }
 
+/**
+ * One page of partner search results.
+ * The whole list is scored and sorted first, then cut into pages, because the
+ * score is calculated in JavaScript and not in SQL.
+ * Example: page 2 with pageSize 9 has offset 9, so it returns items 10 to 18.
+ *
+ * @param {number} userId
+ * @param {object} filters same filters as findPartners
+ * @param {{page: number, pageSize: number, offset: number}} pagination from parsePagination
+ * @returns {{items: Array, total: number, page: number, pageSize: number}}
+ */
 function searchPartners(userId, filters, { page, pageSize, offset }) {
   const partners = findPartners(userId, filters);
   return { items: partners.slice(offset, offset + pageSize), total: partners.length, page, pageSize };
 }
 
-/** Summary numbers and the four best suggestions without an existing connection. */
+/**
+ * Summary numbers and the four best suggestions without an existing connection.
+ * Users who already have a connection with me (pending, accepted or declined)
+ * are skipped, so the dashboard only suggests people I have not contacted yet.
+ *
+ * @param {number} userId
+ * @returns {{stats: {partners: number, pendingReceived: number, pendingSent: number, unreadMessages: number}, suggestions: Array}}
+ */
 function getDashboard(userId) {
   const stats = { ...connectionMapper.countForDashboard(userId), unreadMessages: messageMapper.countUnreadForUser(userId) };
   const suggestions = findPartners(userId).filter((partner) => !partner.connection).slice(0, 4);
