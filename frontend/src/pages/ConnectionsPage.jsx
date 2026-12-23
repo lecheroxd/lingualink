@@ -95,7 +95,7 @@ export default function ConnectionsPage() {
     },
     {
       key: 'sent',
-      label: 'Requests sent',
+      label: `Requests sent (${sent.length})`,
       children: renderList(sent, (connection) => [
         connection.status === 'declined' ? <Tag key="status">Declined</Tag> : <Tag key="status" color="gold">Waiting</Tag>,
         <Popconfirm key="cancel" title={connection.status === 'declined' ? 'Remove this request?' : 'Cancel this request?'}
