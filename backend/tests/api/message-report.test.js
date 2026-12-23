@@ -50,3 +50,15 @@ test('TC-40 a pending connection has no readable chat history', async () => {
   assert.equal((await api.request('GET', '/connections/2/messages', { token: receiver })).status, 403);
 });
 
+test('TC-41 reading a chat marks only incoming messages as read', async () => {
+  const hana = await api.login('hana@example.com');
+  const kenji = await api.login('kenji@example.com');
+  const sent = await api.request('POST', '/connections/5/messages', { token: hana, body: { content: 'Read receipt check' } });
+  assert.equal(sent.status, 201);
+  const id = sent.data.message.id;
+  const senderView = await api.request('GET', '/connections/5/messages', { token: hana });
+  assert.equal(senderView.data.messages.find((message) => message.id === id).readAt, null);
+  const receiverView = await api.request('GET', '/connections/5/messages', { token: kenji });
+  assert.ok(receiverView.data.messages.find((message) => message.id === id).readAt);
+});
+
