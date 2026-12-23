@@ -8,6 +8,9 @@ const { getUserLanguages } = require('./userLanguage.service');
 const { splitByType } = require('../models/userLanguage.model');
 const { computeMatch, sortMatches } = require('../utils/matching');
 
+/** How many suggested partners the dashboard shows. */
+const DASHBOARD_SUGGESTIONS = 4;
+
 /** Groups the candidate rows (one per language) into one object per user. */
 function loadCandidates(userId) {
   const candidatesById = new Map();
@@ -100,7 +103,7 @@ function searchPartners(userId, filters, { page, pageSize, offset }) {
  */
 function getDashboard(userId) {
   const stats = { ...connectionMapper.countForDashboard(userId), unreadMessages: messageMapper.countUnreadForUser(userId) };
-  const suggestions = findPartners(userId).filter((partner) => !partner.connection).slice(0, 4);
+  const suggestions = findPartners(userId).filter((partner) => !partner.connection).slice(0, DASHBOARD_SUGGESTIONS);
   return { stats, suggestions };
 }
 

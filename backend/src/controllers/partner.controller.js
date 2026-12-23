@@ -5,6 +5,9 @@ const partnerService = require('../services/partner.service');
 const { parsePagination } = require('../utils/pagination');
 const { ok } = require('../utils/response');
 
+/** Results per page when ?pageSize= is missing: 9 fills a 3 x 3 grid on the Discover page. */
+const DEFAULT_PAGE_SIZE = 9;
+
 // GET /api/partners?languageId=&country=&q=&mutualOnly=&page=&pageSize=
 function search(req, res) {
   const filters = {
@@ -13,7 +16,7 @@ function search(req, res) {
     keyword: typeof req.query.q === 'string' ? req.query.q.trim() : undefined,
     mutualOnly: req.query.mutualOnly === 'true',
   };
-  ok(res, partnerService.searchPartners(req.user.id, filters, parsePagination(req.query, 9)));
+  ok(res, partnerService.searchPartners(req.user.id, filters, parsePagination(req.query, DEFAULT_PAGE_SIZE)));
 }
 
 // GET /api/dashboard
