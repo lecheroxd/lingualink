@@ -2,16 +2,17 @@
  * Partner discovery: search and filter compatible language partners.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { Card, Col, Empty, Input, Pagination, Row, Select, Spin, Switch, Typography } from 'antd';
+import { Button, Card, Col, Empty, Input, Pagination, Row, Select, Spin, Switch, Typography } from 'antd';
 import { partnerApi, languageApi } from '../api/services';
 import { getErrorMessage } from '../api/client';
 import PartnerCard from '../components/PartnerCard';
 import PageError from '../components/PageError';
 
 const PAGE_SIZE = 9;
+const NO_FILTERS = { q: '', languageId: undefined, country: '', mutualOnly: false };
 
 export default function DiscoverPage() {
-  const [filters, setFilters] = useState({ q: '', languageId: undefined, country: '', mutualOnly: false });
+  const [filters, setFilters] = useState(NO_FILTERS);
   const [page, setPage] = useState(1);
   const [result, setResult] = useState({ items: [], total: 0 });
   const [languages, setLanguages] = useState([]);
@@ -47,6 +48,13 @@ export default function DiscoverPage() {
 
   const updateFilter = (name, value) => {
     setFilters((current) => ({ ...current, [name]: value }));
+    setPage(1);
+  };
+
+  // True when at least one filter is in use, to show the "Clear filters" button
+  const hasFilters = Boolean(filters.q || filters.languageId || filters.country || filters.mutualOnly);
+  const clearFilters = () => {
+    setFilters(NO_FILTERS);
     setPage(1);
   };
 
@@ -114,6 +122,9 @@ export default function DiscoverPage() {
       <Spin spinning={isLoading}>
         <Typography.Text type="secondary" className="result-count">
           {result.total} partner{result.total === 1 ? '' : 's'} found
+          {hasFilters && (
+            <Button type="link" size="small" onClick={clearFilters}>Clear filters</Button>
+          )}
         </Typography.Text>
         {!isLoading && result.items.length === 0 && !error && (
           <Card><Empty description="No partner matches these filters. Try removing a filter." /></Card>
