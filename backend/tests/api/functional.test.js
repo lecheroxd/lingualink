@@ -450,3 +450,16 @@ test('TC-35 after 5 wrong passwords the login is refused with 429, even with the
   // Other accounts can still log in
   assert.equal((await api.request('POST', '/auth/login', { body: { email: 'youssef@example.com', password: 'Password@123' } })).status, 200);
 });
+
+test('TC-36 a report without a reason is rejected', async () => {
+  const token = await api.login('hana@example.com');
+  for (const body of [
+    { reportedUserId: 4 },
+    { reportedUserId: 4, reason: '   ' },
+  ]) {
+    const response = await api.request('POST', '/reports', { token, body });
+    assert.equal(response.status, 400);
+    assert.equal(response.code, 40001);
+    assert.equal(response.data.reason, 'reason is required');
+  }
+});
