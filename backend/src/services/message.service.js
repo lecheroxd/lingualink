@@ -7,13 +7,14 @@ const { findChatConnection } = require('./connection.service');
 const { toMessage } = require('../models/message.model');
 const { forbidden, notFound } = require('../utils/httpError');
 
-/** History after afterId; received messages are marked as read. */
+/** Check membership before reading history; listing also marks received messages as read. */
 function listMessages(userId, connectionId, afterId) {
   findChatConnection(connectionId, userId);
   messageMapper.markRead(connectionId, userId);
   return messageMapper.listAfter(connectionId, afterId).map(toMessage);
 }
 
+/** Only partners in an accepted connection may send; a new message updates chat ordering. */
 function sendMessage(userId, connectionId, content) {
   findChatConnection(connectionId, userId);
   const id = messageMapper.insert(connectionId, userId, content);
@@ -31,12 +32,14 @@ function findOwnMessage(messageId, userId) {
 }
 
 function editMessage(userId, id, content) {
+  // Reuse the ownership and connection checks before changing stored content.
   findOwnMessage(id, userId);
   messageMapper.updateContent(id, content);
   return toMessage(messageMapper.findById(id));
 }
 
 function deleteMessage(userId, id) {
+  // Apply the same authorization rule to deletion as to editing.
   findOwnMessage(id, userId);
   messageMapper.deleteById(id);
 }
