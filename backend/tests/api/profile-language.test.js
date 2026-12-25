@@ -154,3 +154,18 @@ test('TC-64 empty profile updates are refused and an empty bio clears the bio', 
   assert.equal(cleared.data.user.bio, null);
   assert.equal(cleared.data.user.displayName, 'Sofia Martinez'); // other fields unchanged
 });
+
+test('TC-65 language names need a letter and search keywords are limited to 50 characters', async () => {
+  const admin = await api.login('admin@lingualink.com', 'Admin@123');
+  const digits = await api.request('POST', '/languages', { token: admin, body: { code: 'xx', name: '123' } });
+  assert.equal(digits.status, 400);
+  assert.ok(digits.data.name);
+  const greek = await api.request('POST', '/languages', { token: admin, body: { code: 'el', name: 'Ελληνικά' } });
+  assert.equal(greek.status, 201); // letters of any alphabet are accepted
+
+  assert.equal((await api.request('GET', `/languages?q=${'a'.repeat(50)}`)).status, 200);
+  const tooLong = await api.request('GET', `/languages?q=${'a'.repeat(51)}`);
+  assert.equal(tooLong.status, 400);
+  assert.equal(tooLong.code, 40001);
+  assert.ok(tooLong.data.q);
+});
