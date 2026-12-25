@@ -120,3 +120,19 @@ test('TC-62 the language catalogue refuses invalid codes and duplicates in any c
   assert.equal((await api.request('PUT', `/languages/${id}`, { token: admin, body: { name: 'Swedish' } })).status, 200);
   assert.equal((await api.request('PUT', '/languages/999', { token: admin, body: { name: 'Nothing' } })).status, 404);
 });
+
+test('TC-63 deleting your own account needs the right password and is not allowed for administrators', async () => {
+  const anna = await api.login('anna@example.com');
+  assert.equal((await api.request('DELETE', '/users/me', { token: anna, body: {} })).status, 400); // no password
+
+  const wrong = await api.request('DELETE', '/users/me', { token: anna, body: { password: 'Wrong1234' } });
+  assert.equal(wrong.status, 401);
+  assert.equal(wrong.code, 40103);
+  // The account still exists
+  assert.equal((await api.request('GET', '/auth/me', { token: anna })).status, 200);
+
+  const admin = await api.login('admin@lingualink.com', 'Admin@123');
+  const adminDelete = await api.request('DELETE', '/users/me', { token: admin, body: { password: 'Admin@123' } });
+  assert.equal(adminDelete.status, 403);
+  assert.equal((await api.request('GET', '/auth/me', { token: admin })).status, 200);
+});
