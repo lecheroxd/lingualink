@@ -3,13 +3,17 @@
  */
 const { getDb } = require('../db');
 
-// API field name -> column name, for partial updates
+// API field name -> column name, for partial updates.
+// Only these names can ever reach the SQL text in updateFields(): the values
+// themselves are always passed as "?" parameters, so a request cannot inject SQL.
 const COLUMNS = { displayName: 'display_name', country: 'country', bio: 'bio', role: 'role', status: 'status' };
 
+/** The full row (including password_hash) or undefined. Never send it to the client as is. */
 function findById(id) {
   return getDb().prepare('SELECT * FROM users WHERE id = ?').get(id);
 }
 
+/** Used by login and registration (e-mails are stored in lower case by the auth service). */
 function findByEmail(email) {
   return getDb().prepare('SELECT * FROM users WHERE email = ?').get(email);
 }
@@ -26,6 +30,7 @@ function findPasswordHash(id) {
   return row ? row.password_hash : null;
 }
 
+/** Creates a regular active user (role and status use the column defaults). Returns the new id. */
 function insert({ email, passwordHash, displayName, country }) {
   const result = getDb()
     .prepare('INSERT INTO users (email, password_hash, display_name, country) VALUES (?, ?, ?, ?)')
@@ -57,6 +62,11 @@ function deleteById(id) {
   getDb().prepare('DELETE FROM users WHERE id = ?').run(id);
 }
 
+/**
+ * Builds the WHERE clause of the admin search from the filters that were given.
+ * Named parameters (@q, @role, @status) keep the user input out of the SQL text.
+ * q matches part of the display name or the e-mail: "you" finds "Youssef".
+ */
 function buildSearchWhere({ q, role, status }) {
   const conditions = [];
   const params = {};
@@ -75,7 +85,10 @@ function buildSearchWhere({ q, role, status }) {
   return { where: conditions.length ? `WHERE ${conditions.join(' AND ')}` : '', params };
 }
 
-/** Paginated administrator search: returns { rows, total }. */
+/**
+ * Paginated administrator search: returns { rows, total }.
+ * total counts every matching user (for the pagination bar); rows is only one page.
+ */
 function search(filters, { limit, offset }) {
   const { where, params } = buildSearchWhere(filters);
   const db = getDb();
@@ -86,7 +99,10 @@ function search(filters, { limit, offset }) {
   return { rows, total };
 }
 
-/** Every active regular user except userId, one row per language (partner search). */
+/**
+ * Every active regular user except userId, one row per language (partner search).
+ * LEFT JOIN keeps users without languages; the service groups the rows by user id.
+ */
 function findCandidateRows(userId) {
   return getDb()
     .prepare(
