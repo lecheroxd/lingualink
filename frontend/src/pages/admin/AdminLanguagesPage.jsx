@@ -2,7 +2,7 @@
  * Language catalogue management (CRUD) for administrators.
  */
 import { useCallback, useEffect, useState } from 'react';
-import { App as AntApp, Button, Card, Form, Input, Modal, Popconfirm, Space, Table, Typography } from 'antd';
+import { App as AntApp, Button, Card, Form, Input, Modal, Popconfirm, Space, Table, Tooltip, Typography } from 'antd';
 import { PlusOutlined } from '@ant-design/icons';
 import { languageApi } from '../../api/services';
 import { getErrorMessage } from '../../api/client';
@@ -77,9 +77,16 @@ export default function AdminLanguagesPage() {
       render: (_, language) => (
         <Space>
           <Button size="small" onClick={() => openEditor(language)}>Edit</Button>
-          <Popconfirm title={`Delete ${language.name}?`} onConfirm={() => remove(language)}>
-            <Button size="small" danger>Delete</Button>
-          </Popconfirm>
+          {language.usageCount > 0 ? (
+            // The server refuses to delete a language used in profiles, so the button is disabled
+            <Tooltip title={`Used in ${language.usageCount} profile(s), it cannot be deleted`}>
+              <Button size="small" danger disabled>Delete</Button>
+            </Tooltip>
+          ) : (
+            <Popconfirm title={`Delete ${language.name}?`} onConfirm={() => remove(language)}>
+              <Button size="small" danger>Delete</Button>
+            </Popconfirm>
+          )}
         </Space>
       ),
     },
