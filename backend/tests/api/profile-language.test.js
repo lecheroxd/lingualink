@@ -39,3 +39,27 @@ test('TC-58 adding a language that is not in the catalogue is refused', async ()
   assert.equal((await add(0)).status, 400);
   assert.equal((await add('6')).status, 400);
 });
+
+test('TC-59 changing a language type keeps the minimum-language rule and needs a level', async () => {
+  // Emily has only one learning language (Arabic): it cannot become native
+  const emily = await api.login('emily@example.com');
+  const emilyLanguages = (await api.request('GET', '/users/me/languages', { token: emily })).data.languages;
+  const arabic = emilyLanguages.find((language) => language.type === 'learning');
+  const refused = await api.request('PUT', `/users/me/languages/${arabic.id}`, { token: emily, body: { type: 'native' } });
+  assert.equal(refused.status, 400);
+
+  // Lucas learns Spanish and Chinese, so Chinese can become native (level NATIVE)
+  const lucas = await api.login('lucas@example.com');
+  const lucasLanguages = (await api.request('GET', '/users/me/languages', { token: lucas })).data.languages;
+  const chinese = lucasLanguages.find((language) => language.code === 'zh');
+  const toNative = await api.request('PUT', `/users/me/languages/${chinese.id}`, { token: lucas, body: { type: 'native' } });
+  assert.equal(toNative.status, 200);
+  assert.equal(toNative.data.language.level, 'NATIVE');
+
+  // Back to learning: the old level NATIVE is not valid, so a CEFR level is required
+  const noLevel = await api.request('PUT', `/users/me/languages/${chinese.id}`, { token: lucas, body: { type: 'learning' } });
+  assert.equal(noLevel.status, 400);
+  const withLevel = await api.request('PUT', `/users/me/languages/${chinese.id}`, { token: lucas, body: { type: 'learning', level: 'A2' } });
+  assert.equal(withLevel.status, 200);
+  assert.equal(withLevel.data.language.level, 'A2');
+});
