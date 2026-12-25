@@ -10,9 +10,15 @@ const { VALIDATION_FAILED } = require('../utils/errorCodes');
 // A keyword longer than the longest possible name can never match anything
 const MAX_KEYWORD_LENGTH = 50;
 const LANGUAGE_CODE_PATTERN = /^[a-z]{2,3}(-[A-Za-z]{2,4})?$/;
+// At least one letter in any alphabet (\p{L}), so "Español" or "中文" are fine
+// but names such as "123" or "--" are refused
+const LANGUAGE_NAME_PATTERN = /\p{L}/u;
 const languageRules = (required) => ({
   code: { required, type: 'string', maxLength: 10, pattern: LANGUAGE_CODE_PATTERN, patternMessage: 'code must be an ISO code such as "en" or "pt-BR"' },
-  name: { required, type: 'string', minLength: 2, maxLength: 50 },
+  name: {
+    required, type: 'string', minLength: 2, maxLength: 50,
+    pattern: LANGUAGE_NAME_PATTERN, patternMessage: 'name must contain at least one letter',
+  },
 });
 
 // GET /api/languages?q=
