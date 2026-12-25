@@ -3,7 +3,7 @@
  */
 import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { App as AntApp, Button, Card, Col, Form, Input, Modal, Popconfirm, Row, Select, Space, Table, Tag, Typography } from 'antd';
+import { App as AntApp, Button, Card, Col, Form, Input, Modal, Popconfirm, Row, Select, Space, Table, Tag, Tooltip, Typography } from 'antd';
 import { DeleteOutlined, PlusOutlined } from '@ant-design/icons';
 import { useAuth } from '../context/AuthContext';
 import { languageApi, profileApi } from '../api/services';
@@ -84,6 +84,10 @@ function LanguagesCard() {
   };
 
   const usedIds = new Set(user.languages.map((language) => language.languageId));
+  // The server requires at least one native and one learning language, so the
+  // last language of a type cannot be removed: the button is disabled instead
+  // of showing an error after the click.
+  const countOfType = (type) => user.languages.filter((language) => language.type === type).length;
   const columns = [
     { title: 'Language', dataIndex: 'name' },
     {
@@ -109,11 +113,15 @@ function LanguagesCard() {
       title: '',
       key: 'actions',
       align: 'right',
-      render: (_, record) => (
+      render: (_, record) => (countOfType(record.type) === 1 ? (
+        <Tooltip title={`You need at least one ${record.type} language`}>
+          <Button type="text" danger disabled icon={<DeleteOutlined />} aria-label={`Remove ${record.name}`} />
+        </Tooltip>
+      ) : (
         <Popconfirm title={`Remove ${record.name}?`} onConfirm={() => run(() => profileApi.removeLanguage(record.id), 'Language removed')}>
           <Button type="text" danger icon={<DeleteOutlined />} aria-label={`Remove ${record.name}`} />
         </Popconfirm>
-      ),
+      )),
     },
   ];
 
