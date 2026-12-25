@@ -101,3 +101,14 @@ test('UT-27 two learners of the same language are not a match when nobody can te
   assert.equal(result.score, 0);
   assert.equal(result.matchType, null);
 });
+
+test('UT-28 sortMatches keeps the original order when score and date are both equal', () => {
+  // Array.prototype.sort is stable, so equal items stay in the order the database returned them
+  const sameDay = '2026-02-01';
+  const sorted = sortMatches([
+    { id: 7, createdAt: sameDay, match: { score: 50 } },
+    { id: 3, createdAt: sameDay, match: { score: 50 } },
+    { id: 9, createdAt: sameDay, match: { score: 50 } },
+  ]);
+  assert.deepEqual(sorted.map((item) => item.id), [7, 3, 9]);
+});
