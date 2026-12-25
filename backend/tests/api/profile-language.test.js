@@ -100,3 +100,23 @@ test('TC-61 public profiles hide e-mails, blocked users and administrators', asy
   assert.equal(daniel.status, 200);
   assert.equal(daniel.data.user.email, 'daniel@example.com');
 });
+
+test('TC-62 the language catalogue refuses invalid codes and duplicates in any case', async () => {
+  const admin = await api.login('admin@lingualink.com', 'Admin@123');
+  const create = (body) => api.request('POST', '/languages', { token: admin, body });
+
+  assert.equal((await create({ code: 'EN', name: 'Something' })).status, 400); // must be lower case
+  assert.equal((await create({ code: 'e', name: 'Something' })).status, 400); // too short
+  assert.equal((await create({ code: 'pt-', name: 'Something' })).status, 400);
+  assert.equal((await create({ code: 'xx', name: 'english' })).status, 409); // "English" exists
+
+  const swedish = await create({ code: 'sv', name: 'Swedish' });
+  assert.equal(swedish.status, 201);
+  const id = swedish.data.language.id;
+  // Renaming to a code or name used by another language is refused
+  assert.equal((await api.request('PUT', `/languages/${id}`, { token: admin, body: { code: 'fr' } })).status, 409);
+  assert.equal((await api.request('PUT', `/languages/${id}`, { token: admin, body: { name: 'FRENCH' } })).status, 409);
+  // Saving a language with its own unchanged name is not a duplicate
+  assert.equal((await api.request('PUT', `/languages/${id}`, { token: admin, body: { name: 'Swedish' } })).status, 200);
+  assert.equal((await api.request('PUT', '/languages/999', { token: admin, body: { name: 'Nothing' } })).status, 404);
+});
