@@ -84,6 +84,35 @@ To reset the demo data at any time: `cd backend && npm run db:init` (use `npm ru
 | `DB_FILE` | data/lingualink.db | SQLite file, relative to `backend/` |
 | `CORS_ORIGIN` | http://localhost:5173 | Allowed frontend origin |
 
+## Database
+
+SQLite 3, one file (`backend/data/lingualink.db` by default, never committed). The tables are created by
+`database/schema.sql` and the demo data comes from `database/seed.sql`. The schema is in Third Normal Form (3NF)
+and the backend turns on foreign keys (`PRAGMA foreign_keys = ON`) for every connection.
+
+| Table | Content | Main rules |
+|---|---|---|
+| `users` | accounts (learners and administrators) | unique email, role `user`/`admin`, status `active`/`blocked`, bcrypt password hash |
+| `languages` | catalogue managed by administrators | unique ISO code and unique name |
+| `user_languages` | native and learning languages of each user (many-to-many) | one row per user and language; native -> level `NATIVE`, learning -> `A1`..`C2` |
+| `connections` | partner requests | status `pending`/`accepted`/`declined`; only one connection per pair of users |
+| `messages` | chat messages of an accepted connection | `is_edited` flag, `read_at` for read receipts |
+| `reports` | complaints about a user | reason from a fixed list, status `open`/`resolved`/`dismissed` |
+
+Relationships:
+
+```
+users 1 ──< user_languages >── 1 languages
+users 1 ──< connections (requester_id, receiver_id)
+connections 1 ──< messages >── 1 users (sender_id)
+users 1 ──< reports (reporter_id, reported_user_id)
+```
+
+Deleting a user deletes their languages, connections, messages and reports (`ON DELETE CASCADE`).
+A language that is still used in a profile cannot be deleted (`ON DELETE RESTRICT`).
+`npm run db:init` drops and recreates every table, so all data is lost. The automated tests use a separate
+in-memory database and never touch this file.
+
 ## Default accounts
 
 | Role | Email | Password |
