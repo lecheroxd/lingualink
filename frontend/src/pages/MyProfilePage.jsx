@@ -168,6 +168,13 @@ function SecurityCard() {
     }
   };
 
+  // Closing the dialog also forgets the typed password, so it is not
+  // still filled in when the dialog is opened again
+  const closeDeleteDialog = () => {
+    setIsDeleteOpen(false);
+    setDeletePassword('');
+  };
+
   const deleteAccount = async () => {
     setIsDeleting(true);
     try {
@@ -205,7 +212,7 @@ function SecurityCard() {
         okButtonProps={{ danger: true, disabled: !deletePassword }}
         confirmLoading={isDeleting}
         onOk={deleteAccount}
-        onCancel={() => setIsDeleteOpen(false)}
+        onCancel={closeDeleteDialog}
       >
         <p>Enter your password to confirm.</p>
         <Input.Password value={deletePassword} onChange={(event) => setDeletePassword(event.target.value)} />
