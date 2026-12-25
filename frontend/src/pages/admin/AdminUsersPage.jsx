@@ -135,7 +135,15 @@ export default function AdminUsersPage() {
           dataSource={result.items}
           loading={isLoading}
           scroll={{ x: 900 }}
-          pagination={{ current: page, pageSize: PAGE_SIZE, total: result.total, onChange: setPage, showSizeChanger: false }}
+          pagination={{
+            current: page,
+            pageSize: PAGE_SIZE,
+            total: result.total,
+            onChange: setPage,
+            showSizeChanger: false,
+            // total is the number of users matching the filters, not only this page
+            showTotal: (total) => `${total} ${total === 1 ? 'user' : 'users'} found`,
+          }}
         />
       </Card>
     </div>
