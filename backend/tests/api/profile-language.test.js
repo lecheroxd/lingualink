@@ -78,3 +78,25 @@ test("TC-60 a user cannot change or delete another user's language entry", async
   const hanaAfter = (await api.request('GET', '/users/me/languages', { token: hana })).data.languages;
   assert.deepEqual(hanaAfter.find((language) => language.id === entry.id), entry);
 });
+
+test('TC-61 public profiles hide e-mails, blocked users and administrators', async () => {
+  const youssef = await api.login('youssef@example.com');
+  const view = (id, token = youssef) => api.request('GET', `/users/${id}`, { token });
+
+  const emily = await view(3);
+  assert.equal(emily.status, 200);
+  assert.equal(emily.data.user.displayName, 'Emily Carter');
+  assert.equal(emily.data.user.email, undefined); // e-mail stays private
+  assert.ok(emily.data.match);
+
+  assert.equal((await view(12)).status, 404); // Daniel is blocked
+  assert.equal((await view(1)).status, 404); // the administrator
+  assert.equal((await view(999)).status, 404);
+  assert.equal((await view(2)).data.user.email, 'youssef@example.com'); // own profile
+
+  // An administrator can see every profile, including blocked users and e-mails
+  const admin = await api.login('admin@lingualink.com', 'Admin@123');
+  const daniel = await view(12, admin);
+  assert.equal(daniel.status, 200);
+  assert.equal(daniel.data.user.email, 'daniel@example.com');
+});
