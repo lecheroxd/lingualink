@@ -30,7 +30,8 @@ export default function PartnerCard({ partner, onConnectionChange }) {
           />
         </Tooltip>
       </div>
-      <Tag color={label.color} style={{ marginBottom: 8 }}>{label.text}</Tag>
+      {/* label is undefined when matchType is null: show no tag instead of crashing the page */}
+      {label && <Tag color={label.color} style={{ marginBottom: 8 }}>{label.text}</Tag>}
       <LanguageTags native={partner.native} learning={partner.learning} />
       <Typography.Paragraph type="secondary" ellipsis={{ rows: 2 }} className="partner-bio">
         {partner.bio || 'No introduction yet.'}
