@@ -9,6 +9,11 @@
 
 PRAGMA foreign_keys = ON;
 
+-- ---------------------------------------------------------------------
+-- Language catalogue: 12 common languages with their ISO 639-1 codes.
+-- Fixed ids are used so the rows below (and the tests) can refer to them,
+-- e.g. 1 = English, 2 = Arabic.
+-- ---------------------------------------------------------------------
 INSERT INTO languages (id, code, name) VALUES
     (1, 'en', 'English'),
     (2, 'ar', 'Arabic'),
@@ -23,6 +28,11 @@ INSERT INTO languages (id, code, name) VALUES
     (11, 'it', 'Italian'),
     (12, 'tr', 'Turkish');
 
+-- ---------------------------------------------------------------------
+-- Accounts: 1 administrator (id 1) and 11 learners (ids 2-12).
+-- Daniel (id 12) is blocked, to test that blocked users cannot log in
+-- and are hidden from partner search.
+-- ---------------------------------------------------------------------
 -- Hash of "Admin@123"
 INSERT INTO users (id, email, password_hash, display_name, role, status, country, bio) VALUES
     (1, 'admin@lingualink.com', '$2a$10$oNR.Ckh5NfnGdyZDlizJE.vgUVkijKCYnLSAPZQEjTd7a0cklX5OC',
@@ -64,7 +74,14 @@ INSERT INTO users (id, email, password_hash, display_name, role, status, country
      'Daniel Brown', 'user', 'blocked', 'Canada',
      'Account blocked by an administrator after several reports.');
 
+-- ---------------------------------------------------------------------
 -- Language profiles (type native -> level NATIVE, type learning -> CEFR level)
+-- Each row is (user_id, language_id, type, level). Every learner has at
+-- least one native and one learning language, the minimum the app requires.
+-- The pairs are chosen so that matches exist, e.g. Youssef (native Arabic,
+-- learning English) and Emily (native English, learning Arabic).
+-- Fatima (id 9) has two native languages (Arabic and French).
+-- ---------------------------------------------------------------------
 INSERT INTO user_languages (user_id, language_id, type, level) VALUES
     (2, 2, 'native', 'NATIVE'),   (2, 1, 'learning', 'B1'), (2, 5, 'learning', 'A2'),
     (3, 1, 'native', 'NATIVE'),   (3, 2, 'learning', 'A2'),
@@ -78,6 +95,12 @@ INSERT INTO user_languages (user_id, language_id, type, level) VALUES
     (11, 6, 'native', 'NATIVE'),  (11, 1, 'learning', 'C1'), (11, 2, 'learning', 'A1'),
     (12, 1, 'native', 'NATIVE'),  (12, 2, 'learning', 'A1');
 
+-- ---------------------------------------------------------------------
+-- Connections: one example of each status.
+--   accepted: 1 (Emily-Youssef), 4 (Lucas-Sofia), 5 (Hana-Kenji) -> can chat
+--   pending : 2 (Li Wei -> Youssef), 3 (Fatima -> Emily)       -> waiting for an answer
+--   declined: 6 (John -> Sofia)
+-- ---------------------------------------------------------------------
 INSERT INTO connections (id, requester_id, receiver_id, status, intro_message, created_at, updated_at) VALUES
     (1, 3, 2, 'accepted', 'Hi Youssef! I am learning Arabic. Shall we practise together?', '2026-12-01 09:15:00', '2026-12-01 10:02:00'),
     (2, 4, 2, 'pending',  'Hello! I can help you with Mandarin if you help me with Arabic.', '2026-12-10 14:20:00', '2026-12-10 14:20:00'),
@@ -86,6 +109,10 @@ INSERT INTO connections (id, requester_id, receiver_id, status, intro_message, c
     (5, 7, 10, 'accepted', 'Hi Kenji, Korean and Japanese exchange?', '2026-12-06 11:00:00', '2026-12-06 12:45:00'),
     (6, 8, 5, 'declined', 'Hi, can we practise Spanish?', '2026-12-07 16:00:00', '2026-12-08 09:00:00');
 
+-- ---------------------------------------------------------------------
+-- Messages: only inside accepted connections. read_at = NULL means the
+-- receiver has not read the message yet (shown as an unread counter).
+-- ---------------------------------------------------------------------
 INSERT INTO messages (connection_id, sender_id, content, created_at, read_at) VALUES
     (1, 3, 'Marhaba Youssef! Thank you for accepting my request.', '2026-12-01 10:05:00', '2026-12-01 10:06:00'),
     (1, 2, 'Marhaba Emily! You are welcome. How long have you been learning Arabic?', '2026-12-01 10:07:00', '2026-12-01 10:09:00'),
@@ -96,6 +123,10 @@ INSERT INTO messages (connection_id, sender_id, content, created_at, read_at) VA
     (4, 5, 'Hola Lucas, ¿qué tal el domingo?', '2026-12-05 19:12:00', NULL),
     (5, 10, 'Konnichiwa Hana! Nice to meet you.', '2026-12-06 13:00:00', '2026-12-06 13:30:00');
 
+-- ---------------------------------------------------------------------
+-- Reports: two open reports about the blocked user Daniel, and one
+-- dismissed report, so the admin reports page has data for each filter.
+-- ---------------------------------------------------------------------
 INSERT INTO reports (reporter_id, reported_user_id, reason, details, status, created_at) VALUES
     (3, 12, 'spam', 'This user sent me the same advertising link several times.', 'open', '2026-12-12 10:00:00'),
     (9, 12, 'harassment', 'Rude messages after I declined the request.', 'open', '2026-12-13 15:30:00'),
