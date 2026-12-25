@@ -93,3 +93,11 @@ test('UT-23 the three score parts add up to 100 and teaching is worth more than 
   assert.equal(SCORE_CAN_TEACH + SCORE_WANTS_YOURS + SCORE_MUTUAL_BONUS, 100);
   assert.ok(SCORE_CAN_TEACH > SCORE_WANTS_YOURS);
 });
+
+test('UT-27 two learners of the same language are not a match when nobody can teach it', () => {
+  // Both learn English, but neither speaks the other's native language or teaches English
+  const omar = { native: [chinese], learning: [english] };
+  const result = computeMatch(youssef, omar);
+  assert.equal(result.score, 0);
+  assert.equal(result.matchType, null);
+});
