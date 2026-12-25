@@ -241,7 +241,7 @@ Parameters and responses are documented in D-2, section 6.
 | D-1 | Software Requirements Specification | `docs/D-1_SRS_LinguaLink.docx` / `.pdf` |
 | D-2 | System Design & Develop Report | `docs/D-2_Design_and_Development_Report_LinguaLink.docx` / `.pdf` |
 | D-3 | Test Report | `docs/D-3_Test_Report_LinguaLink.docx` / `.pdf` |
-| D-4 | Presentation slides (27 slides; short version for a 5-minute talk) | `docs/D-4_Presentation_LinguaLink.pptx`, `docs/D-4_Presentation_LinguaLink_short_5min.pptx` |
+| D-4 | Presentation slides (27 slides) | `docs/D-4_Presentation_LinguaLink.pptx` |
 | - | Complete project report (all phases with evidence) | `docs/LinguaLink_Project_Report.docx` / `.pdf` |
 | D-5 | README + full source code | this file, `frontend/`, `backend/`, `database/schema.sql` |
 
