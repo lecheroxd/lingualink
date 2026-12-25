@@ -67,9 +67,10 @@ export default function AdminLanguagesPage() {
   };
 
   const columns = [
-    { title: 'Code', dataIndex: 'code', width: 100 },
-    { title: 'Name', dataIndex: 'name' },
-    { title: 'Used in profiles', dataIndex: 'usageCount', width: 160 },
+    // Sorting happens in the browser on the list that is already loaded
+    { title: 'Code', dataIndex: 'code', width: 100, sorter: (a, b) => a.code.localeCompare(b.code) },
+    { title: 'Name', dataIndex: 'name', sorter: (a, b) => a.name.localeCompare(b.name) },
+    { title: 'Used in profiles', dataIndex: 'usageCount', width: 160, sorter: (a, b) => a.usageCount - b.usageCount },
     {
       title: 'Actions',
       key: 'actions',
