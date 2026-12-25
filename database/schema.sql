@@ -145,13 +145,21 @@ CREATE TABLE reports (
 -- automatically), plus the columns used in WHERE / ORDER BY clauses.
 -- users.email and languages.code/name are already indexed by UNIQUE.
 -- ---------------------------------------------------------------------
+-- Profile page and partner search: languages of one user
 CREATE INDEX ix_user_languages_user     ON user_languages (user_id);
+-- usageCount on the admin languages page, and the delete check
 CREATE INDEX ix_user_languages_language ON user_languages (language_id);
+-- Connections page: requests sent by / received by a user
 CREATE INDEX ix_connections_requester   ON connections (requester_id);
 CREATE INDEX ix_connections_receiver    ON connections (receiver_id);
+-- Chat: messages of one conversation, last message, unread counter
 CREATE INDEX ix_messages_connection     ON messages (connection_id, created_at);
+-- Speeds up deleting a user's messages (ON DELETE CASCADE)
 CREATE INDEX ix_messages_sender         ON messages (sender_id);
+-- Duplicate open-report check, and cascade deletes of reports
 CREATE INDEX ix_reports_reporter        ON reports (reporter_id);
 CREATE INDEX ix_reports_reported_user   ON reports (reported_user_id);
+-- Admin reports page filtered by status (open / resolved / dismissed)
 CREATE INDEX ix_reports_status          ON reports (status);
+-- Admin user filters and the partner search (role = 'user' AND status = 'active')
 CREATE INDEX ix_users_role_status       ON users (role, status);
