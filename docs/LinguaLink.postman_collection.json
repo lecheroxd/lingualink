@@ -445,7 +445,7 @@
                 "languages"
               ]
             },
-            "description": "Access: Public. Params/body: query: q?. Success: 200 {languages}. Errors: -. Rules: q matches part of the name or the code and is limited to 50 characters (400)."
+            "description": "Access: Public. Params/body: query: q?. Success: 200 {languages}. Errors: 400. Rules: q matches part of the name or the code and is limited to 50 characters (400)."
           }
         },
         {

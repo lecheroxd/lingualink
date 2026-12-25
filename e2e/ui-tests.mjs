@@ -203,7 +203,7 @@ await uiTest('UI-14', 'Administrator adds a language to the catalogue', async ()
   await page.getByRole('menuitem', { name: 'Languages' }).click();
   await page.getByRole('button', { name: 'Add language' }).click();
   await page.getByLabel('ISO code').fill('nl');
-  await page.getByLabel('Name').fill('Dutch');
+  await page.getByRole('textbox', { name: 'Name' }).fill('Dutch');
   await page.getByRole('button', { name: 'Save' }).click();
   await expectVisible(page.getByRole('cell', { name: 'Dutch', exact: true }));
   await shot('12-admin-languages');
@@ -298,7 +298,7 @@ await uiTest('UI-22', 'Administrator edits and then deletes a language', async (
   const row = page.locator('tr').filter({ has: page.getByRole('cell', { name: 'Dutch', exact: true }) });
   await expectVisible(row);
   await row.getByRole('button', { name: 'Edit' }).click();
-  await page.getByLabel('Name').fill('Dutch (Nederlands)');
+  await page.getByRole('textbox', { name: 'Name' }).fill('Dutch (Nederlands)');
   await page.getByRole('button', { name: 'Save' }).click();
   const renamed = page.locator('tr').filter({ has: page.getByRole('cell', { name: 'Dutch (Nederlands)', exact: true }) });
   await expectVisible(renamed);

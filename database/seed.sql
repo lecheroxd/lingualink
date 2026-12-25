@@ -4,7 +4,8 @@
 --
 -- Default administrator : admin@lingualink.com / Admin@123
 -- Every demo user       : <email below>       / Password@123
--- Passwords are stored only as bcrypt hashes (cost factor 10).
+-- Passwords are stored only as bcrypt hashes (cost factor 10). Every hash has its own random salt,
+-- so learners with the same demo password still have different hashes.
 -- =====================================================================
 
 PRAGMA foreign_keys = ON;
@@ -40,37 +41,37 @@ INSERT INTO users (id, email, password_hash, display_name, role, status, country
 
 -- Hash of "Password@123"
 INSERT INTO users (id, email, password_hash, display_name, role, status, country, bio) VALUES
-    (2,  'youssef@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (2,  'youssef@example.com', '$2a$10$5224F4riCr6W4Ii20gN6xeKJICT0Wr21GS/kwUtla8hg7PfxDBfja',
      'Youssef El Amrani', 'user', 'active', 'Morocco',
      'Computer science student from Casablanca. I want to improve my spoken English for my studies.'),
-    (3,  'emily@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (3,  'emily@example.com', '$2a$10$4DCv2go66udQWfY5JWDsTesBhHlSh8X1CPKOq2r/XET6FleeAXxBO',
      'Emily Carter', 'user', 'active', 'United Kingdom',
      'History student. I am learning Arabic and I would love to practise with native speakers.'),
-    (4,  'liwei@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (4,  'liwei@example.com', '$2a$10$6YH/WaHIilNONcUiYOoGRuvhTr.RwCI.Y5LZzmCkYQX8iLSEMCBNK',
      'Li Wei', 'user', 'active', 'China',
      'Engineering student. Happy to help with Mandarin in exchange for English or Arabic practice.'),
-    (5,  'sofia@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (5,  'sofia@example.com', '$2a$10$0yvI7o2bF81w9CmVKiWW6edglG8qc1kHZgyGBjMC6.cYIpHa5GCoW',
      'Sofia Martinez', 'user', 'active', 'Spain',
      'I love travelling and cooking. Looking for English and French partners.'),
-    (6,  'lucas@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (6,  'lucas@example.com', '$2a$10$UhLNKl4khR9ENeQHJihLXuR9e8wiYdCCC5D1WesDLLsI8ZUQohjhe',
      'Lucas Dubois', 'user', 'active', 'France',
      'Business student from Lyon, preparing an exchange semester in Madrid.'),
-    (7,  'hana@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (7,  'hana@example.com', '$2a$10$LRK9.4Y96YS1NV2HOQKPbO.4fDwLGWchxMsH23eznFETjN9wj6DeW',
      'Hana Kim', 'user', 'active', 'South Korea',
      'Design student. I can help with Korean and I am learning English and Japanese.'),
-    (8,  'john@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (8,  'john@example.com', '$2a$10$FUkqEz4ERvzzkJCF87eZeezX7LCYRkwCkJKKFf5haMwhgIFnETc1q',
      'John Miller', 'user', 'active', 'United States',
      'Software developer learning Spanish and a little Korean.'),
-    (9,  'fatima@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (9,  'fatima@example.com', '$2a$10$8cVZtWthLN0WpI4YJP/T5.NPtmIPczXHiKX6zc7fii5WHUWYbB1iS',
      'Fatima Zahra', 'user', 'active', 'Morocco',
      'Medical student from Rabat. I speak Arabic and French and I am working on my English.'),
-    (10, 'kenji@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (10, 'kenji@example.com', '$2a$10$w3X6PsXLwWwSsA9GgWP6BeHIxxiKuLPtTzrAmb4fLvkHDhOpclQ8G',
      'Kenji Sato', 'user', 'active', 'Japan',
      'Exchange student who enjoys films and music. Learning English and Korean.'),
-    (11, 'anna@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (11, 'anna@example.com', '$2a$10$IOJUPs2Qe1FCdeHORMPq3.OcW4iY1Sswr4a1lg/OcwbOxPxT9FheO',
      'Anna Schmidt', 'user', 'active', 'Germany',
      'Master student in linguistics. Interested in Arabic and advanced English conversation.'),
-    (12, 'daniel@example.com', '$2a$10$DvGjmisxQ0zN225toOiRiOUEY1Q6oyxO5BAUXe8HufUJ975eaJVIS',
+    (12, 'daniel@example.com', '$2a$10$Ou/omK6Ko..4zCtc/3kif.kLbPXpRO.4ugzIL5o.ZsjHJQS3.F10G',
      'Daniel Brown', 'user', 'blocked', 'Canada',
      'Account blocked by an administrator after several reports.');
 

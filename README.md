@@ -45,7 +45,7 @@ privately. Administrators manage users, the language catalogue and user reports.
 - Public homepage for visitors: illustrations, how it works, live anonymous counters and the most practised languages (`GET /api/public/stats`)
 - Live updates while logged in: unread-message and request badges in the menu, notifications and the unread count in the tab title (refreshed every 15 s)
 - Dashboard greeting by time of day, "hello" in the languages you learn and an exchange tip of the day
-- 61 automated backend tests (35 API functional + 26 unit, including boundary-value cases) and 25 browser UI tests
+- 93 automated backend tests (65 API functional + 28 unit, including boundary-value cases) and 25 browser UI tests
 
 ## Prerequisites
 
@@ -129,7 +129,7 @@ All demo learners use the password `Password@123` (see `database/seed.sql`). Cha
 
 ```bash
 cd backend
-npm test                 # 50 tests: API functional (TC-01..TC-31) + unit (UT-01..UT-19)
+npm test                 # 93 tests: API functional (TC-01..TC-65) + unit (UT-01..UT-28)
 
 # Browser UI tests (backend and frontend must be running; uses the installed Google Chrome)
 cd e2e
@@ -152,7 +152,7 @@ LinguaLink/
 │   ├── schema.sql      CREATE TABLE statements (6 tables, 3NF)
 │   └── seed.sql        demo data
 ├── e2e/                browser UI tests (Playwright-core + Chrome)
-└── docs/               D-1 SRS, D-2 Design report, D-3 Test report, D-4 slides,
+└── docs/               project report, D-1 SRS, D-2 Design report, D-3 Test report, D-4 slides,
                         diagrams, wireframes, screenshots, Postman collection
 ```
 
@@ -242,6 +242,7 @@ Parameters and responses are documented in D-2, section 6.
 | D-2 | System Design & Develop Report | `docs/D-2_Design_and_Development_Report_LinguaLink.docx` / `.pdf` |
 | D-3 | Test Report | `docs/D-3_Test_Report_LinguaLink.docx` / `.pdf` |
 | D-4 | Presentation slides | `docs/D-4_Presentation_LinguaLink.pptx` |
+| - | Complete project report (all phases with evidence) | `docs/LinguaLink_Project_Report.docx` / `.pdf` |
 | D-5 | README + full source code | this file, `frontend/`, `backend/`, `database/schema.sql` |
 
 ## Known limitations

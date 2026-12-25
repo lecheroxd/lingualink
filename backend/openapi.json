@@ -839,6 +839,16 @@
                 }
               }
             }
+          },
+          "400": {
+            "description": "Bad request / validation failed",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
           }
         }
       },
