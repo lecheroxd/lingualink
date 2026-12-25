@@ -46,7 +46,14 @@ function addLanguage(userId, { languageId, type, level }) {
 
 function updateLanguage(userId, id, changes) {
   const existing = findOwn(userId, id);
+  // Fields that are not sent keep their current value
   const type = changes.type || existing.type;
+  // The old level is reused only when the type stays the same. When the type
+  // changes, the old level makes no sense any more (NATIVE for a learning
+  // language), so a learning language must then receive a new CEFR level.
+  // Examples: { level: 'B2' } on a learning row -> B2
+  //           { type: 'native' } -> NATIVE
+  //           { type: 'learning' } on a native row without a level -> 400
   const level = resolveLevel(type, changes.level || (type === existing.type ? existing.level : undefined));
 
   // Check the minimum-language rule on the profile as it would look after the change
