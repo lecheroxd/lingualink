@@ -3,11 +3,16 @@
  */
 const { getDb } = require('../db');
 
+// Every language with usageCount = how many user profiles list it (native or
+// learning). The correlated subquery runs once per language and is fast thanks
+// to the index ix_user_languages_language. The service uses usageCount to refuse
+// deleting a language that is still in use.
 const SELECT_WITH_USAGE = `
   SELECT l.id, l.code, l.name,
          (SELECT COUNT(*) FROM user_languages ul WHERE ul.language_id = l.id) AS usageCount
     FROM languages l`;
 
+/** All languages sorted by name; keyword (optional) matches part of the name or the code. */
 function list(keyword) {
   const db = getDb();
   if (keyword) {
@@ -22,11 +27,16 @@ function findById(id) {
   return getDb().prepare(`${SELECT_WITH_USAGE} WHERE l.id = ?`).get(id);
 }
 
+/** Cheaper than findById when only existence matters (no usage count). */
 function exists(id) {
   return Boolean(getDb().prepare('SELECT id FROM languages WHERE id = ?').get(id));
 }
 
-/** Another language (id <> ignoreId) with the same code or name, ignoring case. */
+/**
+ * Another language (id <> ignoreId) with the same code or name, ignoring case.
+ * ignoreId is the language being edited, so it does not count as its own duplicate;
+ * 0 (no real id) is used when creating. "?? ''" avoids comparing with NULL.
+ */
 function findDuplicate(code, name, ignoreId = 0) {
   return getDb()
     .prepare('SELECT id FROM languages WHERE (LOWER(code) = LOWER(?) OR LOWER(name) = LOWER(?)) AND id <> ?')
@@ -45,7 +55,12 @@ function deleteById(id) {
   getDb().prepare('DELETE FROM languages WHERE id = ?').run(id);
 }
 
-/** How many users speak / learn each language (admin bar chart). */
+/**
+ * How many users speak / learn each language (admin bar chart).
+ * SUM(CASE ...) counts native and learning rows separately in one pass.
+ * LEFT JOIN keeps unused languages, then HAVING removes them, because a
+ * language with 0 users would only add an empty bar to the chart.
+ */
 function popularity(limit = 8) {
   return getDb()
     .prepare(`SELECT l.name,
