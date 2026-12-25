@@ -63,3 +63,18 @@ test('TC-59 changing a language type keeps the minimum-language rule and needs a
   assert.equal(withLevel.status, 200);
   assert.equal(withLevel.data.language.level, 'A2');
 });
+
+test("TC-60 a user cannot change or delete another user's language entry", async () => {
+  const hana = await api.login('hana@example.com');
+  const hanaLanguages = (await api.request('GET', '/users/me/languages', { token: hana })).data.languages;
+  const entry = hanaLanguages.find((language) => language.type === 'learning');
+
+  const kenji = await api.login('kenji@example.com');
+  const update = await api.request('PUT', `/users/me/languages/${entry.id}`, { token: kenji, body: { level: 'C2' } });
+  assert.equal(update.status, 404); // 404, not 403: the entry is not revealed to other users
+  assert.equal((await api.request('DELETE', `/users/me/languages/${entry.id}`, { token: kenji })).status, 404);
+
+  // Hana's entry is unchanged
+  const hanaAfter = (await api.request('GET', '/users/me/languages', { token: hana })).data.languages;
+  assert.deepEqual(hanaAfter.find((language) => language.id === entry.id), entry);
+});
