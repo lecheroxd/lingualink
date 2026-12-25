@@ -165,7 +165,7 @@
                 "me"
               ]
             },
-            "description": "Access: User, Admin. Params/body: body: displayName?, country?, bio?. Success: 200 {user}. Errors: 400, 401.",
+            "description": "Access: User, Admin. Params/body: body: displayName?, country?, bio?. Success: 200 {user}. Errors: 400, 401. Rules: displayName 2-50 characters (cannot be emptied), country max 60, bio max 500; an empty string clears country or bio; at least one field is required.",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -335,7 +335,7 @@
                 "languages"
               ]
             },
-            "description": "Access: User. Params/body: body: languageId, type, level?. Success: 201 {language}. Errors: 400, 404, 409.",
+            "description": "Access: User. Params/body: body: languageId, type, level?. Success: 201 {language}. Errors: 400, 404, 409. Rules: languageId must exist in the catalogue; type native -> level is set to NATIVE; type learning -> level A1, A2, B1, B2, C1 or C2; a language can be added only once (409).",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -374,7 +374,7 @@
                 "1"
               ]
             },
-            "description": "Access: User. Params/body: body: type?, level?. Success: 200 {language}. Errors: 400, 404.",
+            "description": "Access: User. Params/body: body: type?, level?. Success: 200 {language}. Errors: 400, 404. Rules: changing the type to learning needs a new CEFR level; the profile must keep at least one native and one learning language (400); an entry of another user returns 404.",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -413,7 +413,7 @@
                 "1"
               ]
             },
-            "description": "Access: User. Params/body: path: id. Success: 204. Errors: 400, 404.",
+            "description": "Access: User. Params/body: path: id. Success: 204. Errors: 400, 404. Rules: the last native or the last learning language cannot be removed (400).",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -445,7 +445,7 @@
                 "languages"
               ]
             },
-            "description": "Access: Public. Params/body: query: q?. Success: 200 {languages}. Errors: -."
+            "description": "Access: Public. Params/body: query: q?. Success: 200 {languages}. Errors: -. Rules: q matches part of the name or the code and is limited to 50 characters (400)."
           }
         },
         {
@@ -467,7 +467,7 @@
                 "languages"
               ]
             },
-            "description": "Access: Admin. Params/body: body: code, name. Success: 201 {language}. Errors: 400, 403, 409.",
+            "description": "Access: Admin. Params/body: body: code, name. Success: 201 {language}. Errors: 400, 403, 409. Rules: code is a lower-case ISO code such as \"nl\" or \"pt-BR\"; name 2-50 characters with at least one letter; code and name must be unique, ignoring case (409).",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -504,7 +504,7 @@
                 "1"
               ]
             },
-            "description": "Access: Admin. Params/body: body: code?, name?. Success: 200 {language}. Errors: 400, 404, 409.",
+            "description": "Access: Admin. Params/body: body: code?, name?. Success: 200 {language}. Errors: 400, 404, 409. Rules: same code and name rules as POST.",
             "auth": {
               "type": "bearer",
               "bearer": [
@@ -541,7 +541,7 @@
                 "1"
               ]
             },
-            "description": "Access: Admin. Params/body: path: id. Success: 204. Errors: 404, 409.",
+            "description": "Access: Admin. Params/body: path: id. Success: 204. Errors: 404, 409. Rules: a language used by at least one profile cannot be deleted (409).",
             "auth": {
               "type": "bearer",
               "bearer": [
