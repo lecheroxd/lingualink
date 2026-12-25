@@ -109,7 +109,8 @@ export default function DiscoverPage() {
           <Col xs={24} sm={12} md={5}>
             <Input
               allowClear
-              placeholder="Country"
+              placeholder="Full country name, e.g. China"
+              aria-label="Filter by country (full name)"
               value={filters.country}
               onChange={(event) => updateFilter('country', event.target.value)}
             />
