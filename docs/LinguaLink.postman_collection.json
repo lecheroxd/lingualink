@@ -423,10 +423,6 @@
                   "type": "string"
                 }
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"level\": \"B1\"\n}"
             }
           }
         }
@@ -555,10 +551,6 @@
                   "type": "string"
                 }
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"name\": \"Dutch (Nederlands)\"\n}"
             }
           }
         }
@@ -756,10 +748,6 @@
                   "type": "string"
                 }
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"accepted\"\n}"
             }
           }
         },
@@ -902,10 +890,6 @@
                   "type": "string"
                 }
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"content\": \"Hello! When shall we practise this week?\"\n}"
             }
           }
         }
@@ -1052,10 +1036,6 @@
                   "type": "string"
                 }
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"resolved\",\n  \"adminNote\": \"User warned\"\n}"
             }
           }
         },
@@ -1184,10 +1164,6 @@
                   "type": "string"
                 }
               ]
-            },
-            "body": {
-              "mode": "raw",
-              "raw": "{\n  \"status\": \"blocked\"\n}"
             }
           }
         }
