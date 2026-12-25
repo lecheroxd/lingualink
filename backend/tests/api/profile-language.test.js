@@ -136,3 +136,21 @@ test('TC-63 deleting your own account needs the right password and is not allowe
   assert.equal(adminDelete.status, 403);
   assert.equal((await api.request('GET', '/auth/me', { token: admin })).status, 200);
 });
+
+test('TC-64 empty profile updates are refused and an empty bio clears the bio', async () => {
+  const token = await api.login('sofia@example.com');
+  const update = (body) => api.request('PUT', '/users/me', { token, body });
+
+  const nothing = await update({});
+  assert.equal(nothing.status, 400);
+  assert.equal(nothing.code, 40001);
+  assert.equal((await update({ unknownField: 'x' })).status, 400); // unknown fields are ignored, so this update is empty too
+
+  // The display name is required: blank (after trimming) is refused
+  assert.equal((await update({ displayName: '   ' })).status, 400);
+
+  const cleared = await update({ bio: '' });
+  assert.equal(cleared.status, 200);
+  assert.equal(cleared.data.user.bio, null);
+  assert.equal(cleared.data.user.displayName, 'Sofia Martinez'); // other fields unchanged
+});
