@@ -59,6 +59,12 @@ CREATE TABLE user_languages (
     level        VARCHAR(10) NOT NULL,
     created_at   DATETIME    NOT NULL DEFAULT CURRENT_TIMESTAMP,
     UNIQUE (user_id, language_id),
+    -- Foreign keys:
+    --   user_id     -> users(id)     ON DELETE CASCADE: when an account is deleted,
+    --                  its language entries are deleted with it.
+    --   language_id -> languages(id) ON DELETE RESTRICT: a catalogue language that
+    --                  is still used by a profile cannot be deleted (the backend
+    --                  also checks this and answers 409 with a clear message).
     -- a native language always has level NATIVE; a learning language uses a CEFR level
     CHECK (
         (type = 'native'   AND level = 'NATIVE') OR
@@ -78,6 +84,8 @@ CREATE TABLE connections (
     intro_message  VARCHAR(300),
     created_at     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     updated_at     DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    -- Foreign keys: requester_id and receiver_id -> users(id) ON DELETE CASCADE,
+    -- so a deleted account also loses its requests and partnerships.
     CHECK (requester_id <> receiver_id)
 );
 
@@ -96,6 +104,9 @@ CREATE TABLE messages (
     is_edited      INTEGER       NOT NULL DEFAULT 0 CHECK (is_edited IN (0, 1)),
     created_at     DATETIME      NOT NULL DEFAULT CURRENT_TIMESTAMP,
     read_at        DATETIME
+    -- Foreign keys (both ON DELETE CASCADE):
+    --   connection_id -> connections(id): removing a partner deletes the chat history.
+    --   sender_id     -> users(id):       a deleted account loses its messages.
 );
 
 -- ---------------------------------------------------------------------
@@ -113,6 +124,8 @@ CREATE TABLE reports (
     admin_note        VARCHAR(500),
     created_at        DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
     resolved_at       DATETIME,
+    -- Foreign keys: reporter_id and reported_user_id -> users(id) ON DELETE CASCADE,
+    -- so reports disappear together with the account of either user.
     CHECK (reporter_id <> reported_user_id)
 );
 
