@@ -44,6 +44,12 @@ function listConnections(userId, filters) {
   return connectionMapper.listForUser(userId, filters).map((row) => toConnection(row, userId));
 }
 
+/**
+ * Sends a partner request from userId to receiverId.
+ * Administrators and blocked accounts get the same "User not found" answer as
+ * an id that does not exist: this way the API does not reveal which accounts
+ * are blocked or which ones are administrators.
+ */
 function sendRequest(userId, { receiverId, introMessage }) {
   if (receiverId === userId) throw badRequest('You cannot send a request to yourself');
   const receiver = userMapper.findById(receiverId);
